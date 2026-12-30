@@ -58,18 +58,18 @@
       "category": "工具",
       "versions": [
         {
-          "version": "0.4.5",
-          "buildVersion": "7",
-          "date": "2026-12-29T18:09:42Z",
-          "localizedDescription": "Facet v0.4.5 更新（支持 iOS/iPadOS 27.0–27.2.1）：\n• 新增锁屏时钟字体：可导入任意字体自定义锁屏时钟数字，调整大小与间距并实时预览。\n• 新增状态栏时钟实时跳秒选项（默认关闭）。\n• 修复部分 App 图标替换不生效的问题。",
-          "size": 4176267,
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa"
+          "version": "0.4.8",
+          "buildVersion": "9",
+          "date": "2026-12-30T20:09:16Z",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\nFixed\n\n• Fixed some symbols showing up blank after applying a font.\n\n修复\n\n• 修复应用字体后部分符号显示为空白的问题。",
+          "size": 4244344,
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.8/Facet_0.4.8.ipa"
         }
       ],
-      "version": "0.4.5",
-      "versionDate": "2026-12-29T18:09:42Z",
-      "size": 4176267,
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
+      "version": "0.4.8",
+      "versionDate": "2026-12-30T20:09:16Z",
+      "size": 4244344,
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.8/Facet_0.4.8.ipa",
       "appPermissions": {
         "privacy": {
           "NSPhotoLibraryUsageDescription": "Choose an image to use as a custom icon or Wallet card artwork."

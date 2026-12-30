@@ -21,14 +21,14 @@ https://raw.githubusercontent.com/sjzcook/feather-source/main/repo.json
 ## 当前收录
 
 <!-- UPDATE_META:START -->
-核对日期：2026-12-30（Asia/Shanghai）。每个应用只列出最新正式版的 IPA；`.tipa` 为 TrollStore 伪签包，不适用于 Feather 重签，因此未收录。
+核对日期：2026-12-31（Asia/Shanghai）。每个应用只列出最新正式版的 IPA；`.tipa` 为 TrollStore 伪签包，不适用于 Feather 重签，因此未收录。
 <!-- UPDATE_META:END -->
 
 <!-- APPS_TABLE:START -->
 | 应用 | Bundle ID | 版本（Build） | IPA 大小 | Release 发布时间（UTC） | 上游说明的系统要求 |
 | --- | --- | --- | ---: | --- | --- |
 | [Awe](https://github.com/huami1314/Awe/releases/tag/v1.1.2) | `com.huami.awe` | 1.1.2（4） | 8,297,361 字节 | 2026-12-28 13:51:04 | iOS 26+ |
-| [Facet](https://github.com/huami1314/Facet/releases/tag/v0.4.5) | `com.huami.facet` | 0.4.5（7） | 4,176,267 字节 | 2026-12-29 18:09:42 | iOS/iPadOS 27.0–27.2.1 |
+| [Facet](https://github.com/huami1314/Facet/releases/tag/v0.4.8) | `com.huami.facet` | 0.4.8（9） | 4,244,344 字节 | 2026-12-30 20:09:16 | iOS/iPadOS 27.0–27.2.1 |
 | [Orca iOS](https://github.com/huami1314/orca-ios/releases/tag/v0.2.1) | `com.thm.orcaios` | 0.2.1（13） | 20,966,216 字节 | 2026-12-26 16:23:01 | iOS 26+ |
 | [GestaltX](https://github.com/huami1314/GestaltX/releases/tag/v1.2.4) | `com.huami.gestultx` | 1.2.4（12230121） | 7,142,403 字节 | 2026-12-22 17:32:00 | iOS/iPadOS 26.0+，上游声明适配至 27.4 beta |
 | [WCLab](https://github.com/huami1314/WCLab/releases/tag/v2.0.5) | `com.huami.wclab` | 2.0.5（12161641） | 1,152,643 字节 | 2026-12-16 08:43:18 | iOS 16.0+ |
@@ -53,7 +53,7 @@ https://raw.githubusercontent.com/sjzcook/feather-source/main/repo.json
 <!-- SHA256SUMS:START -->
 ```text
 69ae864a6e9595e2747b6a77ae70911cb90bab0b0a5c64865dcb3d4f445394e8  Awe.ipa
-b52af33f8980b2138bc0c3aee902b8ee2f71934b77ed73f63bcc8fd2e861d2e0  Facet_0.4.5.ipa
+d0df8574ae4ee58021deac3a59711650643b8d69751ec3938ce023f595cc9ae6  Facet_0.4.8.ipa
 28d6c14b1b4ad4575e42bf7e7920d313561b08a51f7a16478dbf58d31486979d  Orca-iOS-v0.2.1-unsigned.ipa
 2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a  GestaltX_1.2.4.ipa
 ae1d382f9bdc17d9e963eceb92f25a81b8b1e06cac899828ff07e2ae27fe8c4d  WCLab_2.0.5.ipa
