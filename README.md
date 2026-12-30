@@ -20,8 +20,11 @@ https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.jso
 
 ## 当前收录
 
+<!-- UPDATE_META:START -->
 核对日期：2026-12-30（Asia/Shanghai）。每个应用只列出最新正式版的 IPA；`.tipa` 为 TrollStore 伪签包，不适用于 Feather 重签，因此未收录。
+<!-- UPDATE_META:END -->
 
+<!-- APPS_TABLE:START -->
 | 应用 | Bundle ID | 版本（Build） | IPA 大小 | Release 发布时间（UTC） | 上游说明的系统要求 |
 | --- | --- | --- | ---: | --- | --- |
 | [Awe](https://github.com/huami1314/Awe/releases/tag/v1.1.2) | `com.huami.awe` | 1.1.2（4） | 8,297,361 字节 | 2026-12-28 13:51:04 | iOS 26+ |
@@ -29,6 +32,7 @@ https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.jso
 | [Orca iOS](https://github.com/huami1314/orca-ios/releases/tag/v0.2.1) | `com.thm.orcaios` | 0.2.1（13） | 20,966,216 字节 | 2026-12-26 16:23:01 | iOS 26+ |
 | [GestaltX](https://github.com/huami1314/GestaltX/releases/tag/v1.2.4) | `com.huami.gestultx` | 1.2.4（12230121） | 7,142,403 字节 | 2026-12-22 17:32:00 | iOS/iPadOS 26.0+，上游声明适配至 27.4 beta |
 | [WCLab](https://github.com/huami1314/WCLab/releases/tag/v2.0.5) | `com.huami.wclab` | 2.0.5（12161641） | 1,152,643 字节 | 2026-12-16 08:43:18 | iOS 16.0+ |
+<!-- APPS_TABLE:END -->
 
 说明：
 
@@ -39,6 +43,7 @@ https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.jso
 
 ### 校验值
 
+<!-- SHA256SUMS:START -->
 ```text
 69ae864a6e9595e2747b6a77ae70911cb90bab0b0a5c64865dcb3d4f445394e8  Awe.ipa
 b52af33f8980b2138bc0c3aee902b8ee2f71934b77ed73f63bcc8fd2e861d2e0  Facet_0.4.5.ipa
@@ -46,6 +51,7 @@ b52af33f8980b2138bc0c3aee902b8ee2f71934b77ed73f63bcc8fd2e861d2e0  Facet_0.4.5.ip
 2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a  GestaltX_1.2.4.ipa
 ae1d382f9bdc17d9e963eceb92f25a81b8b1e06cac899828ff07e2ae27fe8c4d  WCLab_2.0.5.ipa
 ```
+<!-- SHA256SUMS:END -->
 
 ## 签名前请先读
 
@@ -82,14 +88,31 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 │   ├── orca-ios.png
 │   ├── gestaltx.png
 │   └── wclab.png      # 各应用官方图标，来自对应仓库的正式版
+├── scripts/
+│   └── update_source.py   # 每日检查并更新版本、元数据、校验清单与 README
+├── .github/
+│   └── workflows/
+│       └── update-source.yml   # 每天北京时间 01:00 自动运行
 ├── SHA256SUMS         # 五个官方 IPA 的 SHA-256
 └── README.md
 ```
 
 `repo.json` 同时提供 `versions` 数组与 Feather 兼容的顶层 `version` / `versionDate` / `size` / `downloadURL`，并填写了实际的版本号、Build 号、更新说明、隐私用途说明和已探测到的签名 Entitlements。应用图标除 Awe 使用仓库提供的 256×256 原图外，均为 1024×1024；软件源图标为本项目自绘。
 
-## 更新与声明
+## 自动更新
 
-这是核对当日最新正式版的静态快照，不会自动跟随上游更新。上游若发布新版，需要重新核对资产、版本和摘要；发布到 `main` 分支后 GitHub Pages 会自动更新。
+[update-source workflow](.github/workflows/update-source.yml) 每天**北京时间 01:00（Asia/Shanghai，UTC+8）**自动运行，对应 UTC `17:00`（`0 17 * * *`）。GitHub 的定时任务按 UTC 计算，实际触发可能因平台负载稍有延迟；这是每天一次的计划任务，不是实时监听。也可以在 Actions 页面手动运行 `workflow_dispatch`。
+
+[update_source.py](scripts/update_source.py) 只使用 Python 标准库，执行流程如下：
+
+1. 通过 GitHub API 查询五个仓库的 `releases/latest`，只接受非草稿、非预发布的正式版。
+2. 每个仓库选择一个已上传的 `.ipa`（明确排除 `.tipa`）；若同名候选不唯一或缺失则报错退出，不猜测版本。
+3. 将 IPA 下载到系统临时目录并校验文件大小、下载内容的 SHA-256 与 GitHub API 的 `digest`。
+4. 直接从 IPA 的 `Info.plist`、主二进制和扩展中读取真实 Bundle ID、版本、Build、发布时间、大小、隐私用途与 Entitlements，并更新 `repo.json`、`SHA256SUMS` 和 README 的自动生成区块。
+5. 只有全部五个仓库都成功后才写文件；有变化时由 workflow 以 `github-actions[bot]` 身份提交并推送，GitHub Pages 随后自动发布。没有变化时不产生空提交，下载的 IPA 也不会进入仓库。
+
+保留人工维护内容的边界：每日脚本保留已有应用名称、简介、颜色、图标和签名注意事项；仅当版本变化时，用上游 Release 正文生成新的更新说明。README 中的系统要求与 App Group 注意事项属于人工整理，**上游发布新版本后仍应检查这些要求是否变化**。本地可用 Python 3.10+ 运行 `python scripts/update_source.py`；设置 `GITHUB_TOKEN` 可避免共享 IP 的匿名 API 限流，仓库 Actions 会自动使用内置令牌。
+
+## 声明
 
 本软件源与 Apple、Feather、抖音、微信、Orca 及各上游作者均无隶属或背书关系。应用及其图标、商标和代码的权利归各自权利人所有，适用各仓库的许可证；请遵守所在地法律及相应服务条款。本软件源只提供索引和校验信息，不保证第三方应用或系统修改工具的可用性、安全性或账号安全。
