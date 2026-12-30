@@ -1,8 +1,8 @@
 {
   "name": "Phantom 应用源",
   "identifier": "io.github.sjzcook.phantom-feather-source",
-  "subtitle": "Awe · Facet · Orca iOS · GestaltX · WCLab · lara-f2 · HGhubX",
-  "description": "非官方 Feather / AltStore 软件源，收录 Phantom 的 Awe、Facet、Orca iOS、GestaltX、WCLab，以及 Ping-2o/lara-f2、zxsos/HGhubX 的最新正式版 IPA。安装包直接指向对应 GitHub Release 的官方资产，本软件源不托管或修改 IPA。lara-f2 是仅限授权安全研究的内核级工具；HGhubX 的使用受上游地区与许可限制。使用前请阅读各应用的风险及合规说明。",
+  "subtitle": "Awe · Facet · Orca iOS · GestaltX · WCLab · lara-f2 · HGhubX · FluxDown",
+  "description": "非官方 Feather / AltStore 软件源，收录 Phantom 的 Awe、Facet、Orca iOS、GestaltX、WCLab，以及 Ping-2o/lara-f2、zxsos/HGhubX、zerx-lab/FluxDown 的最新正式版 IPA。安装包直接指向对应 GitHub Release 的官方资产，本软件源不托管或修改 IPA。lara-f2 是仅限授权安全研究的内核级工具；HGhubX 的使用受上游地区与许可限制；FluxDown 的 iOS 包未签名且支持 P2P，使用前请阅读各应用的风险及合规说明。",
   "iconURL": "https://sjzcook.github.io/feather-source/icons/source.png",
   "website": "https://github.com/sjzcook/feather-source",
   "tintColor": "4F6CF0",
@@ -13,7 +13,8 @@
     "com.huami.gestultx",
     "com.huami.wclab",
     "com.roooot.lara",
-    "com.hghubx.app"
+    "com.hghubx.app",
+    "com.fluxdown.app"
   ],
   "apps": [
     {
@@ -223,6 +224,36 @@
         "privacy": {
           "NSCameraUsageDescription": "扫描局域网设备二维码以连接并同步数据",
           "NSLocalNetworkUsageDescription": "发现并连接同一局域网内的其他 HGhubX 设备，用于传输视频源、同步记录与跨设备接力"
+        }
+      }
+    },
+    {
+      "name": "FluxDown",
+      "bundleIdentifier": "com.fluxdown.app",
+      "developerName": "zerx-lab",
+      "subtitle": "Rust 驱动的多协议下载管理器",
+      "localizedDescription": "FluxDown 是 zerx-lab 开发的开源多协议下载管理器，采用 Rust 驱动的下载引擎，支持 HTTP/HTTPS、FTP、BitTorrent、eD2K、HLS 与 DASH 等协议，并提供动态分段加速、断点续传、队列与限速等能力。iOS 完整版支持本机下载，也可连接 NAS、服务器等远端主机及局域网配对设备。官方 iOS IPA 为未签名的侧载包，需要自行使用 Apple ID 或证书签名安装；免费签名通常 7 天后过期，可重新签名，或使用 AltStore / SideStore 自动续签。本 IPA 最低要求 iOS 26.1。\n\n使用前请留意：BitTorrent、eD2K、磁力链接等 P2P 功能会连接其他节点，下载和分享内容时须遵守所在地法律与版权规则。项目采用 AGPL-3.0，并说明并非零遥测：匿名安装/每日活跃统计由 analytics_enabled 控制，默认开启的 CDN 加速网络会匿名共享节点测速数据，二者均可在设置中关闭。",
+      "iconURL": "https://sjzcook.github.io/feather-source/icons/fluxdown.png",
+      "tintColor": "3B82F6",
+      "category": "工具",
+      "versions": [
+        {
+          "version": "0.6.14",
+          "buildVersion": "20261211.014156",
+          "date": "2026-12-11T04:12:44Z",
+          "localizedDescription": "FluxDown v0.6.14（Build 20261211.014156）更新：\n• 改进：桌面端和网页版的活动栏现在可以移动或隐藏「下载」和「设置」；只保留一个入口时，点击它会自动收起活动栏。\n• 修复：浏览器页面生成的临时下载链接失败时，任务会提示回到原页面重新下载，并隐藏无效的「重试」和「继续」按钮。\n• 修复：如果浏览器下载的文件在 FluxDown 接管前已被移走或删除，扩展不再提示切回浏览器下载。\n• iOS 完整版侧载包包含 BitTorrent / eD2K，并支持远端主机的插件与组件管理。该 IPA 未签名，需自行签名后安装。\n• 上游同时发布桌面端、Android、NAS、服务器与 CLI 等资产，本软件源只收录 iOS 的 FluxDown IPA；更高的 v0.6.15-rc.1 被上游标记为预发布，未纳入。",
+          "size": 35825390,
+          "downloadURL": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.14/FluxDown-0.6.14-ios-sideload-unsigned.ipa"
+        }
+      ],
+      "version": "0.6.14",
+      "versionDate": "2026-12-11T04:12:44Z",
+      "size": 35825390,
+      "downloadURL": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.14/FluxDown-0.6.14-ios-sideload-unsigned.ipa",
+      "appPermissions": {
+        "privacy": {
+          "NSFaceIDUsageDescription": "Verify your identity to reveal the API access token.",
+          "NSLocalNetworkUsageDescription": "FluxDown connects to download hosts (NAS or servers) and paired devices on your local network."
         }
       }
     }

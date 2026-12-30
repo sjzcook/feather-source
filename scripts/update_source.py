@@ -49,6 +49,7 @@ REPO_OWNERS = {
     "WCLab": "huami1314",
     "lara-f2": "Ping-2o",
     "HGhubX": "zxsos",
+    "FluxDown": "zerx-lab",
 }
 REPOS = list(REPO_OWNERS)
 
@@ -62,6 +63,7 @@ PLATFORM_NOTES = {
     "WCLab": "iOS 16.0+",
     "lara-f2": "iOS 27.0–27.2.1（需匹配机型与构建）",
     "HGhubX": "iOS 15.0+",
+    "FluxDown": "iOS 26.1+",
 }
 
 RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}
