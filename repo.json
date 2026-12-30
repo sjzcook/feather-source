@@ -1,0 +1,173 @@
+{
+  "name": "huami1314 应用源",
+  "identifier": "io.github.sjzcook.huami1314-feather-source",
+  "subtitle": "Awe · Facet · Orca iOS · GestaltX · WCLab",
+  "description": "非官方 Feather / AltStore 软件源，收录 huami1314 的 Awe、Facet、Orca iOS、GestaltX 与 WCLab 最新正式版 IPA。安装包直接指向对应 GitHub Release 的官方资产，本软件源不托管或修改 IPA。",
+  "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/source.png",
+  "website": "https://github.com/sjzcook/huami1314-feather-source",
+  "tintColor": "4F6CF0",
+  "featuredApps": [
+    "com.huami.awe",
+    "com.huami.facet",
+    "com.thm.orcaios",
+    "com.huami.gestultx",
+    "com.huami.wclab"
+  ],
+  "apps": [
+    {
+      "name": "Awe",
+      "bundleIdentifier": "com.huami.awe",
+      "developerName": "huami1314",
+      "subtitle": "适配 iPhone Duo 的第三方抖音客户端",
+      "localizedDescription": "第三方抖音客户端，适配 iPhone Duo 与普通 iPhone。支持推荐、关注、同城、直播，以及弹幕、倍速、画中画、听抖音、评论和私信等功能。部分互动需要登录抖音；第三方客户端可能存在账号风控风险，请自行评估后使用。需要 iOS 26 或更高版本。",
+      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/awe.png",
+      "tintColor": "E04054",
+      "category": "娱乐",
+      "versions": [
+        {
+          "version": "1.1.2",
+          "buildVersion": "4",
+          "date": "2026-12-28T13:51:04Z",
+          "localizedDescription": "v1.1.2 更新：\n• 修复 iPhone Duo 横屏布局错乱、被锁在竖屏的问题。\n• 修复 iPad 离开视频页后会被转回竖屏的问题。\n• 修复横屏全屏时点击画面无法暂停或继续，以及长按倍速、上下滑切换无响应的问题。\n• 优化横屏进度条：仅在暂停或倍速时显示，继续播放后渐隐。\n• 优化转屏过渡：画面随转屏平滑放大，不再突然跳动。",
+          "size": 8297361,
+          "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa"
+        }
+      ],
+      "version": "1.1.2",
+      "versionDate": "2026-12-28T13:51:04Z",
+      "size": 8297361,
+      "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
+      "appPermissions": {
+        "privacy": {
+          "NSLocationWhenInUseUsageDescription": "用于显示同城内容",
+          "NSPhotoLibraryAddUsageDescription": "用于保存视频和图片"
+        }
+      }
+    },
+    {
+      "name": "Facet",
+      "bundleIdentifier": "com.huami.facet",
+      "developerName": "huami1314",
+      "subtitle": "iPhone 系统自定义与调整工具",
+      "localizedDescription": "适用于 iPhone 的系统自定义工具，集合钱包卡面、自定义应用图标、状态栏、相机、液态玻璃、系统字体和 SpringBoard 调整等功能。作者说明 v0.4.5 支持 iOS/iPadOS 27.0–27.2.1；本软件源无需 App Group 或配对文件，自签名时请确保 Bundle ID 与描述文件的 App ID 匹配。实际可用功能取决于设备与系统版本。",
+      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/facet.png",
+      "tintColor": "A88B5A",
+      "category": "工具",
+      "versions": [
+        {
+          "version": "0.4.5",
+          "buildVersion": "7",
+          "date": "2026-12-29T18:09:42Z",
+          "localizedDescription": "Facet v0.4.5 更新（支持 iOS/iPadOS 27.0–27.2.1）：\n• 新增锁屏时钟字体：可导入任意字体自定义锁屏时钟数字，调整大小与间距并实时预览。\n• 新增状态栏时钟实时跳秒选项（默认关闭）。\n• 修复部分 App 图标替换不生效的问题。",
+          "size": 4176267,
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa"
+        }
+      ],
+      "version": "0.4.5",
+      "versionDate": "2026-12-29T18:09:42Z",
+      "size": 4176267,
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
+      "appPermissions": {
+        "privacy": {
+          "NSPhotoLibraryUsageDescription": "Choose an image to use as a custom icon or Wallet card artwork."
+        }
+      }
+    },
+    {
+      "name": "Orca iOS",
+      "bundleIdentifier": "com.thm.orcaios",
+      "developerName": "huami1314",
+      "subtitle": "Orca 的社区维护 iPhone 客户端",
+      "localizedDescription": "Orca 的社区维护 iPhone 客户端。连接桌面端 Orca 后，可在手机上使用聊天、终端、智能体状态、实时活动、画中画和推送通知等功能。需要 iOS 26 或更高版本；主屏幕用量小组件需要签名者提供 App Group，其余功能视桌面端与网络环境而定。",
+      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/orca-ios.png",
+      "tintColor": "4B5563",
+      "category": "开发工具",
+      "versions": [
+        {
+          "version": "0.2.1",
+          "buildVersion": "13",
+          "date": "2026-12-26T16:23:01Z",
+          "localizedDescription": "Orca iOS v0.2.1 更新：\n• 新增小、中尺寸主屏幕用量小组件，显示智能体限额、使用量与重置时间，并可通过按钮让电脑重新读取；该小组件需要签名者提供 App Group。\n• 输入框为空时按空格可采用建议提示词；书写始终在卡片内进行，模型选择器位于 + 旁。\n• 调整展开的 iPhone Duo 上的布局，修复模型标签与输入文字重叠。\n• 修复离开 App 约半分钟后中继会话被释放、返回需重新连接的问题，现会继续保持会话。\n• 修复长聊天打开后自动上滚、仅含文件的消息显示两次、排队消息缺少等待状态，以及部分聊天无法读取模型选项的问题。",
+          "size": 20966216,
+          "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa"
+        }
+      ],
+      "version": "0.2.1",
+      "versionDate": "2026-12-26T16:23:01Z",
+      "size": 20966216,
+      "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+      "appPermissions": {
+        "privacy": {
+          "NSCameraUsageDescription": "Allow Orca to use the camera for QR code scanning.",
+          "NSLocalNetworkUsageDescription": "Orca connects to the desktop app on your LAN.",
+          "NSMicrophoneUsageDescription": "Allow Orca to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
+          "NSPhotoLibraryAddUsageDescription": "Allow Orca to save images from your sessions to Photos.",
+          "NSPhotoLibraryUsageDescription": "Allow Orca to attach photos from your library to a terminal session on your paired desktop.",
+          "NSSpeechRecognitionUsageDescription": "Orca turns what you say into text on this phone."
+        }
+      }
+    },
+    {
+      "name": "GestaltX",
+      "bundleIdentifier": "com.huami.gestultx",
+      "developerName": "huami1314",
+      "subtitle": "MobileGestalt 编辑与设备功能调整",
+      "localizedDescription": "适用于 iPhone 和 iPad 的 MobileGestalt 编辑工具，提供显示、设备、iPad、智能等预设，并支持读取、搜索、添加、编辑和删除 CacheExtra 字段。需要 iOS/iPadOS 26.0 或更高版本，v1.2.4 适配至 iOS 27.4 beta，功能可用性视机型与系统而定。\n\n重要：重签时必须保留内置分享扩展，并为主应用和该扩展签入至少一个相同的可用 App Group；所用证书及描述文件也必须支持该 App Group。Feather 的软件源权限列表仅用于展示，不会自动替你配置签名权限。修改系统缓存前请先备份。",
+      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/gestaltx.png",
+      "tintColor": "9A835F",
+      "category": "工具",
+      "versions": [
+        {
+          "version": "1.2.4",
+          "buildVersion": "12230121",
+          "date": "2026-12-22T17:32:00Z",
+          "localizedDescription": "GestaltX v1.2.4（Build 12230121）更新：\n• 修复 iOS 27.3.1 上 App Group 容器路径切换到其他 UUID 后，MobileGestalt token 获取失败的问题。\n• 改进 LiveContainer 处理：iOS 27.3+ 可安全使用额外的空 App Group，活动容器和受保护容器仍会被拦截。\n• 移除 iOS 27.3+ 竞态失败后无效的旧版回退流程。\n\n重签提醒：请保留 GestaltXShare 分享扩展，并让主应用与扩展使用相同的可用 App Group。",
+          "size": 7142403,
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa"
+        }
+      ],
+      "version": "1.2.4",
+      "versionDate": "2026-12-22T17:32:00Z",
+      "size": 7142403,
+      "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "GestaltX pairs with this device over the local network to read which app plays each notification sound. Capture only runs when you start it.",
+          "NSPhotoLibraryAddUsageDescription": "Save launch images to your photo library."
+        }
+      }
+    },
+    {
+      "name": "WCLab",
+      "bundleIdentifier": "com.huami.wclab",
+      "developerName": "huami1314",
+      "subtitle": "微信实验室与灰度实验开关",
+      "localizedDescription": "微信实验室：在 iPhone 上直接开关微信灰度实验。支持精选实验、灰度配置导入导出、键值编辑、自动备份、热更新、多开与多账号等。不注入、不重签微信，也不需要越狱；默认 hotd0g 通道无需 App Group，但依赖设备可用的 iCloud Drive，备用 worse_query 通道需要可用 App Group。本 IPA 最低需要 iOS 16.0。写入前请彻底退出微信并做好备份，修改实验缓存可能导致微信功能异常。",
+      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/wclab.png",
+      "tintColor": "07C160",
+      "category": "工具",
+      "versions": [
+        {
+          "version": "2.0.5",
+          "buildVersion": "12161641",
+          "date": "2026-12-16T08:43:18Z",
+          "localizedDescription": "WCLab v2.0.5 更新：\n• 显式声明非空的 UILaunchScreen 与 UIApplicationSceneManifest，修复部分签名工具重签后偶发全面屏上下黑边的问题。\n\n使用提醒：写入实验配置前请先彻底退出微信，写入后再重新启动；请勿在未备份的情况下修改。",
+          "size": 1152643,
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa"
+        }
+      ],
+      "version": "2.0.5",
+      "versionDate": "2026-12-16T08:43:18Z",
+      "size": 1152643,
+      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ]
+      }
+    }
+  ]
+}
