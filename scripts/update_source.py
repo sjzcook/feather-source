@@ -7,7 +7,7 @@ real bundle metadata (Info.plist and Mach-O entitlements), and only then writes
 repo.json, SHA256SUMS and the generated sections of README.md.
 
 Exit status is non-zero on any fetch or validation failure. Files are written
-only after all five repositories have been processed successfully.
+only after all configured repositories have been processed successfully.
 """
 
 from __future__ import annotations
@@ -33,15 +33,23 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent.parent
-OWNER = "huami1314"
 API_ROOT = "https://api.github.com"
 USER_AGENT = "huami1314-feather-source-updater/1.0"
 MAX_ATTEMPTS = 5
 MAX_RELEASE_NOTES = 6000
 SHANGHAI = timezone(timedelta(hours=8))
 
-# Keep the order in which apps are presented in the source.
-REPOS = ["Awe", "Facet", "orca-ios", "GestaltX", "WCLab"]
+# Repositories may belong to different GitHub owners. Keep the insertion order
+# here: it is also the order in which apps are presented in the source.
+REPO_OWNERS = {
+    "Awe": "huami1314",
+    "Facet": "huami1314",
+    "orca-ios": "huami1314",
+    "GestaltX": "huami1314",
+    "WCLab": "huami1314",
+    "lara-f2": "Ping-2o",
+}
+REPOS = list(REPO_OWNERS)
 
 # Curated compatibility statements shown in the README table. Review these
 # when upstream changes its supported OS range or signing requirements.
@@ -51,6 +59,7 @@ PLATFORM_NOTES = {
     "orca-ios": "iOS 26+",
     "GestaltX": "iOS/iPadOS 26.0+，上游声明适配至 27.4 beta",
     "WCLab": "iOS 16.0+",
+    "lara-f2": "iOS 27.0–27.2.1（需匹配机型与构建）",
 }
 
 RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}
@@ -359,7 +368,7 @@ def automatic_release_notes(release: dict[str, Any]) -> str:
     return body
 
 
-def select_ipa_asset(release: dict[str, Any], repo: str) -> dict[str, Any]:
+def select_ipa_asset(release: dict[str, Any], repo: str, owner: str) -> dict[str, Any]:
     assets = release.get("assets") or []
     candidates = [
         asset
@@ -377,20 +386,21 @@ def select_ipa_asset(release: dict[str, Any], repo: str) -> dict[str, Any]:
     if not isinstance(asset.get("size"), int) or asset["size"] <= 0:
         raise UpdateError(f"{repo}: release asset has invalid size")
     if not str(asset.get("browser_download_url", "")).startswith(
-        f"https://github.com/{OWNER}/{repo}/releases/download/"
+        f"https://github.com/{owner}/{repo}/releases/download/"
     ):
         raise UpdateError(f"{repo}: unexpected download URL")
     return asset
 
 
 def fetch_release(repo: str, work_dir: Path) -> dict[str, Any]:
-    log(f"[{repo}] checking {OWNER}/{repo}/releases/latest")
-    release = api_get_json(f"{API_ROOT}/repos/{OWNER}/{repo}/releases/latest")
+    owner = REPO_OWNERS[repo]
+    log(f"[{repo}] checking {owner}/{repo}/releases/latest")
+    release = api_get_json(f"{API_ROOT}/repos/{owner}/{repo}/releases/latest")
     if release.get("draft") or release.get("prerelease"):
         raise UpdateError(f"{repo}: latest endpoint returned a draft or prerelease")
     if not release.get("tag_name") or not release.get("published_at"):
         raise UpdateError(f"{repo}: release is missing tag_name or published_at")
-    asset = select_ipa_asset(release, repo)
+    asset = select_ipa_asset(release, repo, owner)
     destination = work_dir / asset["name"]
     log(f"[{repo}] downloading {asset['name']} ({asset['size']:,} bytes)")
     actual_size, actual_digest = download_file(asset["browser_download_url"], destination)
@@ -422,9 +432,12 @@ def fetch_release(repo: str, work_dir: Path) -> dict[str, Any]:
     }
 
 
-def find_existing_app(doc: dict[str, Any], repo: str, fallback_index: int) -> dict[str, Any]:
+def find_existing_app(
+    doc: dict[str, Any], repo: str, fallback_index: int
+) -> dict[str, Any]:
+    owner = REPO_OWNERS[repo]
     for app in doc["apps"]:
-        if f"/{OWNER}/{repo}/releases/" in str(app.get("downloadURL", "")):
+        if f"/{owner}/{repo}/releases/" in str(app.get("downloadURL", "")):
             return app
     if fallback_index < len(doc["apps"]):
         return doc["apps"][fallback_index]
@@ -546,7 +559,11 @@ def emit_github_output(changed: bool) -> None:
     if summary_path:
         with open(summary_path, "a", encoding="utf-8", newline="\n") as summary:
             summary.write("### Feather source update\n\n")
-            summary.write("Changes detected and committed by the workflow." if changed else "All five apps were already current; no files changed.")
+            summary.write(
+                "Changes detected and committed by the workflow."
+                if changed
+                else f"All {len(REPOS)} apps were already current; no files changed."
+            )
             summary.write("\n")
 
 

@@ -1,6 +1,6 @@
 # huami1314 应用源（Feather / AltStore）
 
-这是一个**非官方**软件源，只整理并校验 [huami1314](https://github.com/huami1314) 的五个仓库当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
+这是一个**非官方**软件源，整理并校验 [huami1314](https://github.com/huami1314) 的五个仓库，以及 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2) 当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
 
 ## 在 Feather 中导入
 
@@ -16,7 +16,7 @@ https://sjzcook.github.io/huami1314-feather-source/repo.json
 https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.json
 ```
 
-导入后应能看到 5 个应用。点击下载会从上游 GitHub Release 获取对应 IPA，随后仍按 Feather 的正常流程使用你自己的证书签名并安装。
+导入后应能看到 6 个应用。点击下载会从上游 GitHub Release 获取对应 IPA，随后仍按 Feather 的正常流程使用你自己的证书签名并安装。
 
 ## 当前收录
 
@@ -32,6 +32,7 @@ https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.jso
 | [Orca iOS](https://github.com/huami1314/orca-ios/releases/tag/v0.2.1) | `com.thm.orcaios` | 0.2.1（13） | 20,966,216 字节 | 2026-12-26 16:23:01 | iOS 26+ |
 | [GestaltX](https://github.com/huami1314/GestaltX/releases/tag/v1.2.4) | `com.huami.gestultx` | 1.2.4（12230121） | 7,142,403 字节 | 2026-12-22 17:32:00 | iOS/iPadOS 26.0+，上游声明适配至 27.4 beta |
 | [WCLab](https://github.com/huami1314/WCLab/releases/tag/v2.0.5) | `com.huami.wclab` | 2.0.5（12161641） | 1,152,643 字节 | 2026-12-16 08:43:18 | iOS 16.0+ |
+| [lara-f2](https://github.com/Ping-2o/lara-f2/releases/tag/v2.0.4-terminus) | `com.roooot.lara` | 2.0.4（52） | 15,668,370 字节 | 2026-12-28 20:35:38 | iOS 27.0–27.2.1（需匹配机型与构建） |
 <!-- APPS_TABLE:END -->
 
 说明：
@@ -39,7 +40,9 @@ https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.jso
 - Bundle ID、版本、Build 来自各 IPA 的实际 `Info.plist`，不是根据仓库 README 的徽章推测。
 - Facet 的 IPA `Info.plist` 写有 `MinimumOSVersion = 16.0`，但作者在 v0.4.5 的更新日志中明确写明当前仅支持 **iOS/iPadOS 27.0–27.2.1**。软件源采用作者声明的支持范围，不要仅因安装包能安装就假定所有功能可用。
 - GestaltX 的 Bundle ID 拼写 `gestultx` 来自官方 IPA，未作修改。
-- 五个文件均已实际下载；SHA-256 与 GitHub Release API 返回的资产摘要逐字节核对一致，详见 [SHA256SUMS](SHA256SUMS)。
+- `lara-f2` 的最新 Release 标签是 `v2.0.4-terminus`；该 Release 来自 `terminus-only` 分支，正文称其为 off-main prerelease，但 GitHub API 的 `prerelease` 为 `false` 且 `releases/latest` 返回此版本，因此自动脚本按最新非预发布版本收录。IPA 内部版本为 `2.0.4`、Build `52`、Bundle ID `com.roooot.lara`，不代表上游稳定分支的版本。
+- `lara-f2` 的 `Info.plist` 部署目标为 iOS 16.0，但作者当前仅支持 **iOS 27.0–27.2.1** 及配置数据库覆盖的精确机型与构建，不能据此认为 iOS 16–26 可用。
+- 全部六个文件均已被脚本实际下载；SHA-256 与 GitHub Release API 返回的资产摘要逐字节核对一致，详见 [SHA256SUMS](SHA256SUMS)。
 
 ### 校验值
 
@@ -50,12 +53,19 @@ b52af33f8980b2138bc0c3aee902b8ee2f71934b77ed73f63bcc8fd2e861d2e0  Facet_0.4.5.ip
 28d6c14b1b4ad4575e42bf7e7920d313561b08a51f7a16478dbf58d31486979d  Orca-iOS-v0.2.1-unsigned.ipa
 2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a  GestaltX_1.2.4.ipa
 ae1d382f9bdc17d9e963eceb92f25a81b8b1e06cac899828ff07e2ae27fe8c4d  WCLab_2.0.5.ipa
+944faf2427878e3bcefd4547c8ec4c5ccbfcf08ccfe42248ad0f21313cf10dc4  lara-f2.ipa
 ```
 <!-- SHA256SUMS:END -->
 
 ## 签名前请先读
 
 软件源中的 `appPermissions` 是给 Feather 展示的权限说明，不是自动签名配置。Feather 默认不会因为导入软件源就替你申请或应用这些权限。
+
+### lara-f2：内核级安全研究工具，风险极高
+
+`lara-f2` 不是普通的系统美化应用，而是使用内核读写的 ANE F2 安全研究工具。它属于 arm64e 应用，官方 Release 的 `lara-f2.ipa` 是未签名包，主二进制没有代码签名 Entitlements，`appPermissions` 为空；Feather 需要使用你自己的证书和 Bundle ID 重签。作者声明仅支持 **iOS 27.0–27.2.1**，并且需要与精确的 `hw.machine` 和 `kern.osversion` 匹配的签名配置；首次启动通常需联网从官方服务获取配置，未知或不完整的构建会失败关闭。
+
+**严重风险：** 内核读写工具可能导致内核 panic、重启、数据损坏甚至设备无法恢复。当前版本针对 MTE 设备 `aned` panic 的修复只通过编译与静态验证，作者注明没有 MTE 硬件可供实测。仅限你本人拥有或已获明确授权的测试设备；使用前务必阅读上游 [README](https://github.com/Ping-2o/lara-f2/blob/v2.0.4-terminus/README.md) 的完整免责声明、[BUILD.md](https://github.com/Ping-2o/lara-f2/blob/v2.0.4-terminus/docs/BUILD.md) 的设备安全清单及 Release 原文。请先记录崩溃基线并备份数据；是否运行及后果由使用者自行承担。
 
 ### GestaltX：必须配置共享 App Group
 
@@ -87,17 +97,18 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 │   ├── facet.png
 │   ├── orca-ios.png
 │   ├── gestaltx.png
+│   ├── lara-f2.png
 │   └── wclab.png      # 各应用官方图标，来自对应仓库的正式版
 ├── scripts/
 │   └── update_source.py   # 每日检查并更新版本、元数据、校验清单与 README
 ├── .github/
 │   └── workflows/
 │       └── update-source.yml   # 每天北京时间 01:00 自动运行
-├── SHA256SUMS         # 五个官方 IPA 的 SHA-256
+├── SHA256SUMS         # 六个官方 IPA 的 SHA-256
 └── README.md
 ```
 
-`repo.json` 同时提供 `versions` 数组与 Feather 兼容的顶层 `version` / `versionDate` / `size` / `downloadURL`，并填写了实际的版本号、Build 号、更新说明、隐私用途说明和已探测到的签名 Entitlements。应用图标除 Awe 使用仓库提供的 256×256 原图外，均为 1024×1024；软件源图标为本项目自绘。
+`repo.json` 同时提供 `versions` 数组与 Feather 兼容的顶层 `version` / `versionDate` / `size` / `downloadURL`，并填写了实际的版本号、Build 号、更新说明、隐私用途说明和已探测到的签名 Entitlements。应用图标来自对应仓库的正式版（lara-f2 使用仓库的 `lara.png`，仅做了无损压缩）；除 Awe 使用 256×256 原图外均为 1024×1024，软件源图标为本项目自绘。
 
 ## 自动更新
 
@@ -105,14 +116,14 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 
 [update_source.py](scripts/update_source.py) 只使用 Python 标准库，执行流程如下：
 
-1. 通过 GitHub API 查询五个仓库的 `releases/latest`，只接受非草稿、非预发布的正式版。
+1. 通过 GitHub API 查询六个仓库（分别属于 `huami1314` 与 `Ping-2o`）的 `releases/latest`，只接受非草稿、非预发布的正式版。
 2. 每个仓库选择一个已上传的 `.ipa`（明确排除 `.tipa`）；若同名候选不唯一或缺失则报错退出，不猜测版本。
 3. 将 IPA 下载到系统临时目录并校验文件大小、下载内容的 SHA-256 与 GitHub API 的 `digest`。
 4. 直接从 IPA 的 `Info.plist`、主二进制和扩展中读取真实 Bundle ID、版本、Build、发布时间、大小、隐私用途与 Entitlements，并更新 `repo.json`、`SHA256SUMS` 和 README 的自动生成区块。
-5. 只有全部五个仓库都成功后才写文件；有变化时由 workflow 以 `github-actions[bot]` 身份提交并推送，GitHub Pages 随后自动发布。没有变化时不产生空提交，下载的 IPA 也不会进入仓库。
+5. 只有全部六个仓库都成功后才写文件；有变化时由 workflow 以 `github-actions[bot]` 身份提交并推送，GitHub Pages 随后自动发布。没有变化时不产生空提交，下载的 IPA 也不会进入仓库。
 
 保留人工维护内容的边界：每日脚本保留已有应用名称、简介、颜色、图标和签名注意事项；仅当版本变化时，用上游 Release 正文生成新的更新说明。README 中的系统要求与 App Group 注意事项属于人工整理，**上游发布新版本后仍应检查这些要求是否变化**。本地可用 Python 3.10+ 运行 `python scripts/update_source.py`；设置 `GITHUB_TOKEN` 可避免共享 IP 的匿名 API 限流，仓库 Actions 会自动使用内置令牌。
 
 ## 声明
 
-本软件源与 Apple、Feather、抖音、微信、Orca 及各上游作者均无隶属或背书关系。应用及其图标、商标和代码的权利归各自权利人所有，适用各仓库的许可证；请遵守所在地法律及相应服务条款。本软件源只提供索引和校验信息，不保证第三方应用或系统修改工具的可用性、安全性或账号安全。
+本软件源与 Apple、Feather、抖音、微信、Orca、Ping-2o 及各上游作者均无隶属或背书关系。应用及其图标、商标和代码的权利归各自权利人所有，适用各仓库的许可证；请遵守所在地法律及相应服务条款。本软件源只提供索引和校验信息，不保证第三方应用或系统修改工具的可用性、安全性或账号安全，尤其不保证 lara-f2 内核研究工具不会导致设备崩溃或数据损坏。
