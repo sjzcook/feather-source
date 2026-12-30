@@ -1,6 +1,6 @@
-# huami1314 应用源（Feather / AltStore）
+# Phantom 应用源（Feather / AltStore）
 
-这是一个**非官方**软件源，整理并校验 [huami1314](https://github.com/huami1314) 的五个仓库，以及 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2)、[zxsos/HGhubX](https://github.com/zxsos/HGhubX) 当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
+这是一个**非官方**软件源，整理并校验 [Phantom](https://github.com/huami1314) 的五个仓库，以及 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2)、[zxsos/HGhubX](https://github.com/zxsos/HGhubX) 当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
 
 ## 在 Feather 中导入
 
@@ -126,7 +126,7 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 
 [update_source.py](scripts/update_source.py) 只使用 Python 标准库，执行流程如下：
 
-1. 通过 GitHub API 查询七个仓库（分别属于 `huami1314`、`Ping-2o` 与 `zxsos`）的 `releases/latest`，只接受非草稿、非预发布的正式版。
+1. 通过 GitHub API 查询七个仓库（分别属于 `Phantom`、`Ping-2o` 与 `zxsos`）的 `releases/latest`，只接受非草稿、非预发布的正式版。
 2. 每个仓库选择一个已上传的 `.ipa`（明确排除 `.tipa`）；若同名候选不唯一或缺失则报错退出，不猜测版本。
 3. 将 IPA 下载到系统临时目录并校验文件大小、下载内容的 SHA-256 与 GitHub API 的 `digest`。
 4. 直接从 IPA 的 `Info.plist`、主二进制和扩展中读取真实 Bundle ID、版本、Build、发布时间、大小、隐私用途与 Entitlements，并更新 `repo.json`、`SHA256SUMS` 和 README 的自动生成区块。
