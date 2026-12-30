@@ -1,8 +1,8 @@
 {
   "name": "huami1314 应用源",
   "identifier": "io.github.sjzcook.huami1314-feather-source",
-  "subtitle": "Awe · Facet · Orca iOS · GestaltX · WCLab · lara-f2",
-  "description": "非官方 Feather / AltStore 软件源，收录 huami1314 的 Awe、Facet、Orca iOS、GestaltX、WCLab，以及 Ping-2o/lara-f2 的最新正式版 IPA。安装包直接指向对应 GitHub Release 的官方资产，本软件源不托管或修改 IPA。lara-f2 是仅限授权安全研究的内核级工具，使用前请阅读其风险说明。",
+  "subtitle": "Awe · Facet · Orca iOS · GestaltX · WCLab · lara-f2 · HGhubX",
+  "description": "非官方 Feather / AltStore 软件源，收录 huami1314 的 Awe、Facet、Orca iOS、GestaltX、WCLab，以及 Ping-2o/lara-f2、zxsos/HGhubX 的最新正式版 IPA。安装包直接指向对应 GitHub Release 的官方资产，本软件源不托管或修改 IPA。lara-f2 是仅限授权安全研究的内核级工具；HGhubX 的使用受上游地区与许可限制。使用前请阅读各应用的风险及合规说明。",
   "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/source.png",
   "website": "https://github.com/sjzcook/huami1314-feather-source",
   "tintColor": "4F6CF0",
@@ -12,7 +12,8 @@
     "com.thm.orcaios",
     "com.huami.gestultx",
     "com.huami.wclab",
-    "com.roooot.lara"
+    "com.roooot.lara",
+    "com.hghubx.app"
   ],
   "apps": [
     {
@@ -194,6 +195,36 @@
       "size": 15668370,
       "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.0.4-terminus/lara-f2.ipa",
       "appPermissions": {}
+    },
+    {
+      "name": "HGhubX",
+      "bundleIdentifier": "com.hghubx.app",
+      "developerName": "HGhubX",
+      "subtitle": "纯壳多源视频客户端（需自行接入视频源）",
+      "localizedDescription": "HGhubX 是一款跨平台视频客户端，iOS 版内置 LGPL MPVKit 与原生 AVPlayer，支持多种视频协议、画中画、倍速、多源聚合搜索、收藏与观看记录等。它是“纯壳”客户端，不内置任何视频源，内容来自使用者自行导入的第三方插件或站点订阅，与上游内容提供方无关。官方 iOS IPA 未签名，需自行签名安装，最低支持 iOS 15.0。\n\n重要限制：上游 README 明确声明，禁止在中国大陆地区下载、复制、分享、传播本软件及通过本软件获取的相关资源，亦不得提供相关下载链接或传播服务，同样适用于安装包、更新包、镜像与转发。项目采用 PolyForm Noncommercial 1.0.0 许可证，仅限非商业用途。使用前请阅读上游 README 的完整使用须知与免责声明，遵守所在地法律法规及版权要求；如不符合相关条件，请停止获取、传播或使用本应用。",
+      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/hghubx.png",
+      "tintColor": "06465B",
+      "category": "影音",
+      "versions": [
+        {
+          "version": "3.10.4",
+          "buildVersion": "3.10.4",
+          "date": "2026-12-30T12:02:29Z",
+          "localizedDescription": "HGhubX v3.10.4 更新：\n• 重点提升视频源切换速度、冷启动与切源后的静默预热，以及首页、分类页的跨源列表缓存命中；常驻内存的视频源目录与线路配置、延迟镜像探测及合并自动选线请求减少等待与重复加载，登录态源不再先按游客态重复拉取。\n• 修复 320–430px 窄屏设置页中“播放引擎”“硬件解码”“固定倍速”等下拉行被压成竖排单字或截断的问题：窄屏改为标题占首行、控件次行全宽，宽屏恢复三列；同时修复相关图标对齐偏差和窄屏横向挤压。\n• 修复加载失败提示在 3 项操作按钮时出现半宽空槽、“我的”页仅启用单一入口时右侧留白，以及“完成站点验证”按钮贴边的问题；1–4 项按钮对称铺满，奇数末项通栏，验证按钮改为居中胶囊。\n• 发布通知不再附带 SHA256SUMS.txt，校验清单仅在 GitHub Release 提供。\n• 本版本覆盖标准版桌面端、移动端与 HarmonyOS；Android TV 使用独立版本 tv-v3.10.3。iOS 包内置 LGPL MPVKit，需自行签名安装。",
+          "size": 21911095,
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.4/HGhubX_3.10.4_ios.ipa"
+        }
+      ],
+      "version": "3.10.4",
+      "versionDate": "2026-12-30T12:02:29Z",
+      "size": 21911095,
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.10.4/HGhubX_3.10.4_ios.ipa",
+      "appPermissions": {
+        "privacy": {
+          "NSCameraUsageDescription": "扫描局域网设备二维码以连接并同步数据",
+          "NSLocalNetworkUsageDescription": "发现并连接同一局域网内的其他 HGhubX 设备，用于传输视频源、同步记录与跨设备接力"
+        }
+      }
     }
   ]
 }

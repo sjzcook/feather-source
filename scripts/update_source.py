@@ -48,6 +48,7 @@ REPO_OWNERS = {
     "GestaltX": "huami1314",
     "WCLab": "huami1314",
     "lara-f2": "Ping-2o",
+    "HGhubX": "zxsos",
 }
 REPOS = list(REPO_OWNERS)
 
@@ -60,6 +61,7 @@ PLATFORM_NOTES = {
     "GestaltX": "iOS/iPadOS 26.0+，上游声明适配至 27.4 beta",
     "WCLab": "iOS 16.0+",
     "lara-f2": "iOS 27.0–27.2.1（需匹配机型与构建）",
+    "HGhubX": "iOS 15.0+",
 }
 
 RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}

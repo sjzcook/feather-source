@@ -1,6 +1,6 @@
 # huami1314 应用源（Feather / AltStore）
 
-这是一个**非官方**软件源，整理并校验 [huami1314](https://github.com/huami1314) 的五个仓库，以及 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2) 当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
+这是一个**非官方**软件源，整理并校验 [huami1314](https://github.com/huami1314) 的五个仓库，以及 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2)、[zxsos/HGhubX](https://github.com/zxsos/HGhubX) 当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
 
 ## 在 Feather 中导入
 
@@ -16,7 +16,7 @@ https://sjzcook.github.io/huami1314-feather-source/repo.json
 https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.json
 ```
 
-导入后应能看到 6 个应用。点击下载会从上游 GitHub Release 获取对应 IPA，随后仍按 Feather 的正常流程使用你自己的证书签名并安装。
+导入后应能看到 7 个应用。点击下载会从上游 GitHub Release 获取对应 IPA，随后仍按 Feather 的正常流程使用你自己的证书签名并安装。
 
 ## 当前收录
 
@@ -33,6 +33,7 @@ https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.jso
 | [GestaltX](https://github.com/huami1314/GestaltX/releases/tag/v1.2.4) | `com.huami.gestultx` | 1.2.4（12230121） | 7,142,403 字节 | 2026-12-22 17:32:00 | iOS/iPadOS 26.0+，上游声明适配至 27.4 beta |
 | [WCLab](https://github.com/huami1314/WCLab/releases/tag/v2.0.5) | `com.huami.wclab` | 2.0.5（12161641） | 1,152,643 字节 | 2026-12-16 08:43:18 | iOS 16.0+ |
 | [lara-f2](https://github.com/Ping-2o/lara-f2/releases/tag/v2.0.4-terminus) | `com.roooot.lara` | 2.0.4（52） | 15,668,370 字节 | 2026-12-28 20:35:38 | iOS 27.0–27.2.1（需匹配机型与构建） |
+| [HGhubX](https://github.com/zxsos/HGhubX/releases/tag/v3.10.4) | `com.hghubx.app` | 3.10.4（3.10.4） | 21,911,095 字节 | 2026-12-30 12:02:29 | iOS 15.0+ |
 <!-- APPS_TABLE:END -->
 
 说明：
@@ -42,7 +43,8 @@ https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.jso
 - GestaltX 的 Bundle ID 拼写 `gestultx` 来自官方 IPA，未作修改。
 - `lara-f2` 的最新 Release 标签是 `v2.0.4-terminus`；该 Release 来自 `terminus-only` 分支，正文称其为 off-main prerelease，但 GitHub API 的 `prerelease` 为 `false` 且 `releases/latest` 返回此版本，因此自动脚本按最新非预发布版本收录。IPA 内部版本为 `2.0.4`、Build `52`、Bundle ID `com.roooot.lara`，不代表上游稳定分支的版本。
 - `lara-f2` 的 `Info.plist` 部署目标为 iOS 16.0，但作者当前仅支持 **iOS 27.0–27.2.1** 及配置数据库覆盖的精确机型与构建，不能据此认为 iOS 16–26 可用。
-- 全部六个文件均已被脚本实际下载；SHA-256 与 GitHub Release API 返回的资产摘要逐字节核对一致，详见 [SHA256SUMS](SHA256SUMS)。
+- `HGhubX` 在同一个 Release 中提供 Windows、macOS、Linux、Android、HarmonyOS、iOS 等多种资产，自动脚本只选择唯一的 `.ipa` 资产 `HGhubX_3.10.4_ios.ipa`，不会误取 APK、桌面安装包、TV 版或签名文件。其 IPA 内部版本与 `CFBundleVersion` 均为 `3.10.4`，Bundle ID 为 `com.hghubx.app`，最低系统为 iOS 15.0。
+- 全部七个文件均已被脚本实际下载；SHA-256 与 GitHub Release API 返回的资产摘要逐字节核对一致，详见 [SHA256SUMS](SHA256SUMS)。
 
 ### 校验值
 
@@ -54,12 +56,19 @@ b52af33f8980b2138bc0c3aee902b8ee2f71934b77ed73f63bcc8fd2e861d2e0  Facet_0.4.5.ip
 2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a  GestaltX_1.2.4.ipa
 ae1d382f9bdc17d9e963eceb92f25a81b8b1e06cac899828ff07e2ae27fe8c4d  WCLab_2.0.5.ipa
 944faf2427878e3bcefd4547c8ec4c5ccbfcf08ccfe42248ad0f21313cf10dc4  lara-f2.ipa
+8995739d26c456cc5271bc61083d810b9dd73970e2c07d964a8ec60789b3f2a3  HGhubX_3.10.4_ios.ipa
 ```
 <!-- SHA256SUMS:END -->
 
 ## 签名前请先读
 
 软件源中的 `appPermissions` 是给 Feather 展示的权限说明，不是自动签名配置。Feather 默认不会因为导入软件源就替你申请或应用这些权限。
+
+### HGhubX：上游有地区下载/传播限制与非商业许可
+
+HGhubX 是“纯壳”视频客户端，iOS 版内置 LGPL `MPVKit` 与原生 AVPlayer，不内置任何在线视频源；内容来自使用者自行导入的第三方插件或站点订阅，使用者需自行承担内容版权、合法合规与网络安全责任。IPA 的隐私用途说明只涉及相机（扫描局域网设备二维码以连接同步）和本地网络（发现并连接同一局域网内的其他 HGhubX 设备以传输视频源、同步记录和接力）。官方 iOS IPA 需自行签名安装；主二进制未嵌入 Entitlements，详情页只列出上述隐私权限。最低支持 iOS 15.0，官方说明 iOS 版不含画面增强与平衡音量。
+
+**上游地区与许可限制：** 作者在 [README](https://github.com/zxsos/HGhubX/blob/v3.10.4/README.md) 顶部明确声明，**禁止在中国大陆地区下载、复制、分享、传播 HGhubX 及通过它获取的相关资源，也不得提供相关下载链接或传播服务**，该限制同样适用于安装包、更新包、镜像与转发；如不符合要求应停止获取、传播和使用。项目采用 [PolyForm Noncommercial License 1.0.0](https://github.com/zxsos/HGhubX/blob/v3.10.4/LICENSE)，仅限非商业用途，并附有七项使用须知与免责声明。本软件源只索引官方 Release 资产，不代替任何人判断其适用性；获取、传播或使用前请自行阅读并遵守上游条款与所在地法律。
 
 ### lara-f2：内核级安全研究工具，风险极高
 
@@ -98,32 +107,33 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 │   ├── orca-ios.png
 │   ├── gestaltx.png
 │   ├── lara-f2.png
+│   ├── hghubx.png
 │   └── wclab.png      # 各应用官方图标，来自对应仓库的正式版
 ├── scripts/
 │   └── update_source.py   # 每日检查并更新版本、元数据、校验清单与 README
 ├── .github/
 │   └── workflows/
-│       └── update-source.yml   # 每天北京时间 01:00 自动运行
-├── SHA256SUMS         # 六个官方 IPA 的 SHA-256
+│       └── update-source.yml   # 每天北京时间 01:00、12:00、20:00 自动运行
+├── SHA256SUMS         # 七个官方 IPA 的 SHA-256
 └── README.md
 ```
 
-`repo.json` 同时提供 `versions` 数组与 Feather 兼容的顶层 `version` / `versionDate` / `size` / `downloadURL`，并填写了实际的版本号、Build 号、更新说明、隐私用途说明和已探测到的签名 Entitlements。应用图标来自对应仓库的正式版（lara-f2 使用仓库的 `lara.png`，仅做了无损压缩）；除 Awe 使用 256×256 原图外均为 1024×1024，软件源图标为本项目自绘。
+`repo.json` 同时提供 `versions` 数组与 Feather 兼容的顶层 `version` / `versionDate` / `size` / `downloadURL`，并填写了实际的版本号、Build 号、更新说明、隐私用途说明和已探测到的签名 Entitlements。应用图标来自对应仓库的正式版（lara-f2 使用仓库的 `lara.png`，仅做了无损压缩；HGhubX 使用官方 iOS `AppIcon-512@2x.png`）；除 Awe 使用 256×256 原图外均为 1024×1024，软件源图标为本项目自绘。
 
 ## 自动更新
 
-[update-source workflow](.github/workflows/update-source.yml) 每天**北京时间 01:00（Asia/Shanghai，UTC+8）**自动运行，对应 UTC `17:00`（`0 17 * * *`）。GitHub 的定时任务按 UTC 计算，实际触发可能因平台负载稍有延迟；这是每天一次的计划任务，不是实时监听。也可以在 Actions 页面手动运行 `workflow_dispatch`。
+[update-source workflow](.github/workflows/update-source.yml) 每天**北京时间 01:00、12:00、20:00（Asia/Shanghai，UTC+8）**自动运行，分别对应 UTC 前一日 `17:00`、当日 `04:00`、当日 `12:00`，即 UTC cron `0 17 * * *`、`0 4 * * *`、`0 12 * * *`。GitHub 的定时任务按 UTC 计算，实际触发可能因平台负载稍有延迟；这是每天三次的计划检查，不是实时监听。也可以在 Actions 页面手动运行 `workflow_dispatch`。
 
 [update_source.py](scripts/update_source.py) 只使用 Python 标准库，执行流程如下：
 
-1. 通过 GitHub API 查询六个仓库（分别属于 `huami1314` 与 `Ping-2o`）的 `releases/latest`，只接受非草稿、非预发布的正式版。
+1. 通过 GitHub API 查询七个仓库（分别属于 `huami1314`、`Ping-2o` 与 `zxsos`）的 `releases/latest`，只接受非草稿、非预发布的正式版。
 2. 每个仓库选择一个已上传的 `.ipa`（明确排除 `.tipa`）；若同名候选不唯一或缺失则报错退出，不猜测版本。
 3. 将 IPA 下载到系统临时目录并校验文件大小、下载内容的 SHA-256 与 GitHub API 的 `digest`。
 4. 直接从 IPA 的 `Info.plist`、主二进制和扩展中读取真实 Bundle ID、版本、Build、发布时间、大小、隐私用途与 Entitlements，并更新 `repo.json`、`SHA256SUMS` 和 README 的自动生成区块。
-5. 只有全部六个仓库都成功后才写文件；有变化时由 workflow 以 `github-actions[bot]` 身份提交并推送，GitHub Pages 随后自动发布。没有变化时不产生空提交，下载的 IPA 也不会进入仓库。
+5. 只有全部七个仓库都成功后才写文件；有变化时由 workflow 以 `github-actions[bot]` 身份提交并推送，GitHub Pages 随后自动发布。没有变化时不产生空提交，下载的 IPA 也不会进入仓库。
 
-保留人工维护内容的边界：每日脚本保留已有应用名称、简介、颜色、图标和签名注意事项；仅当版本变化时，用上游 Release 正文生成新的更新说明。README 中的系统要求与 App Group 注意事项属于人工整理，**上游发布新版本后仍应检查这些要求是否变化**。本地可用 Python 3.10+ 运行 `python scripts/update_source.py`；设置 `GITHUB_TOKEN` 可避免共享 IP 的匿名 API 限流，仓库 Actions 会自动使用内置令牌。
+保留人工维护内容的边界：每次脚本保留已有应用名称、简介、颜色、图标和签名注意事项；仅当版本变化时，用上游 Release 正文生成新的更新说明。README 中的系统要求、App Group、地区限制与许可注意事项属于人工整理，**上游发布新版本后仍应检查这些要求是否变化**。本地可用 Python 3.10+ 运行 `python scripts/update_source.py`；设置 `GITHUB_TOKEN` 可避免共享 IP 的匿名 API 限流，仓库 Actions 会自动使用内置令牌。
 
 ## 声明
 
-本软件源与 Apple、Feather、抖音、微信、Orca、Ping-2o 及各上游作者均无隶属或背书关系。应用及其图标、商标和代码的权利归各自权利人所有，适用各仓库的许可证；请遵守所在地法律及相应服务条款。本软件源只提供索引和校验信息，不保证第三方应用或系统修改工具的可用性、安全性或账号安全，尤其不保证 lara-f2 内核研究工具不会导致设备崩溃或数据损坏。
+本软件源与 Apple、Feather、抖音、微信、Orca、Ping-2o、zxsos 及各上游作者均无隶属或背书关系。应用及其图标、商标和代码的权利归各自权利人所有，适用各仓库的许可证；请遵守所在地法律及相应服务条款。本软件源只提供索引和校验信息，不保证第三方应用或系统修改工具的可用性、安全性或账号安全，尤其不保证 lara-f2 内核研究工具不会导致设备崩溃或数据损坏。HGhubX 的使用还受上游 README 的地区下载/传播限制与非商业许可约束，请在使用、分享或传播前自行阅读并遵守。
