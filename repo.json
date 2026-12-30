@@ -3,8 +3,8 @@
   "identifier": "io.github.sjzcook.huami1314-feather-source",
   "subtitle": "Awe · Facet · Orca iOS · GestaltX · WCLab · lara-f2 · HGhubX",
   "description": "非官方 Feather / AltStore 软件源，收录 huami1314 的 Awe、Facet、Orca iOS、GestaltX、WCLab，以及 Ping-2o/lara-f2、zxsos/HGhubX 的最新正式版 IPA。安装包直接指向对应 GitHub Release 的官方资产，本软件源不托管或修改 IPA。lara-f2 是仅限授权安全研究的内核级工具；HGhubX 的使用受上游地区与许可限制。使用前请阅读各应用的风险及合规说明。",
-  "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/source.png",
-  "website": "https://github.com/sjzcook/huami1314-feather-source",
+  "iconURL": "https://sjzcook.github.io/feather-source/icons/source.png",
+  "website": "https://github.com/sjzcook/feather-source",
   "tintColor": "4F6CF0",
   "featuredApps": [
     "com.huami.awe",
@@ -22,7 +22,7 @@
       "developerName": "huami1314",
       "subtitle": "适配 iPhone Duo 的第三方抖音客户端",
       "localizedDescription": "第三方抖音客户端，适配 iPhone Duo 与普通 iPhone。支持推荐、关注、同城、直播，以及弹幕、倍速、画中画、听抖音、评论和私信等功能。部分互动需要登录抖音；第三方客户端可能存在账号风控风险，请自行评估后使用。需要 iOS 26 或更高版本。",
-      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/awe.png",
+      "iconURL": "https://sjzcook.github.io/feather-source/icons/awe.png",
       "tintColor": "E04054",
       "category": "娱乐",
       "versions": [
@@ -52,7 +52,7 @@
       "developerName": "huami1314",
       "subtitle": "iPhone 系统自定义与调整工具",
       "localizedDescription": "适用于 iPhone 的系统自定义工具，集合钱包卡面、自定义应用图标、状态栏、相机、液态玻璃、系统字体和 SpringBoard 调整等功能。作者说明 v0.4.5 支持 iOS/iPadOS 27.0–27.2.1；本软件源无需 App Group 或配对文件，自签名时请确保 Bundle ID 与描述文件的 App ID 匹配。实际可用功能取决于设备与系统版本。",
-      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/facet.png",
+      "iconURL": "https://sjzcook.github.io/feather-source/icons/facet.png",
       "tintColor": "A88B5A",
       "category": "工具",
       "versions": [
@@ -81,7 +81,7 @@
       "developerName": "huami1314",
       "subtitle": "Orca 的社区维护 iPhone 客户端",
       "localizedDescription": "Orca 的社区维护 iPhone 客户端。连接桌面端 Orca 后，可在手机上使用聊天、终端、智能体状态、实时活动、画中画和推送通知等功能。需要 iOS 26 或更高版本；主屏幕用量小组件需要签名者提供 App Group，其余功能视桌面端与网络环境而定。",
-      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/orca-ios.png",
+      "iconURL": "https://sjzcook.github.io/feather-source/icons/orca-ios.png",
       "tintColor": "4B5563",
       "category": "开发工具",
       "versions": [
@@ -115,7 +115,7 @@
       "developerName": "huami1314",
       "subtitle": "MobileGestalt 编辑与设备功能调整",
       "localizedDescription": "适用于 iPhone 和 iPad 的 MobileGestalt 编辑工具，提供显示、设备、iPad、智能等预设，并支持读取、搜索、添加、编辑和删除 CacheExtra 字段。需要 iOS/iPadOS 26.0 或更高版本，v1.2.4 适配至 iOS 27.4 beta，功能可用性视机型与系统而定。\n\n重要：重签时必须保留内置分享扩展，并为主应用和该扩展签入至少一个相同的可用 App Group；所用证书及描述文件也必须支持该 App Group。Feather 的软件源权限列表仅用于展示，不会自动替你配置签名权限。修改系统缓存前请先备份。",
-      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/gestaltx.png",
+      "iconURL": "https://sjzcook.github.io/feather-source/icons/gestaltx.png",
       "tintColor": "9A835F",
       "category": "工具",
       "versions": [
@@ -148,7 +148,7 @@
       "developerName": "huami1314",
       "subtitle": "微信实验室与灰度实验开关",
       "localizedDescription": "微信实验室：在 iPhone 上直接开关微信灰度实验。支持精选实验、灰度配置导入导出、键值编辑、自动备份、热更新、多开与多账号等。不注入、不重签微信，也不需要越狱；默认 hotd0g 通道无需 App Group，但依赖设备可用的 iCloud Drive，备用 worse_query 通道需要可用 App Group。本 IPA 最低需要 iOS 16.0。写入前请彻底退出微信并做好备份，修改实验缓存可能导致微信功能异常。",
-      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/wclab.png",
+      "iconURL": "https://sjzcook.github.io/feather-source/icons/wclab.png",
       "tintColor": "07C160",
       "category": "工具",
       "versions": [
@@ -177,7 +177,7 @@
       "developerName": "Ping-2o",
       "subtitle": "仅限授权研究的 ANE F2 系统定制工具箱",
       "localizedDescription": "lara-f2 是 rooootdev/lara 的分支，是面向获授权安全研究的 iOS 自定义工具箱。它通过由签名配置驱动的 ANE F2 平面 ID 内核读写链，提供文件管理器、SpringBoard 与液态玻璃调整、字体和图标定制、MobileGestalt 编辑等功能。作者声明仅支持 iOS 27.0–27.2.1，并要求精确匹配机型与系统构建的签名配置；首次启动通常需联网从官方服务获取配置，不支持的构建会失败关闭。\n\n严重安全警告：这是内核级漏洞利用工具，不是普通应用。运行可能导致内核崩溃（panic）、重启、数据损坏甚至设备无法恢复；v2.0.4 的 MTE 修复只经过编译与静态验证，尚未在 MTE 实机测试。仅限你本人拥有或获得明确授权的测试设备；使用前务必阅读上游 README、免责声明与设备安全清单。本软件源仅转录上游发布信息，不提供任何安全或可用性保证。",
-      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/lara-f2.png",
+      "iconURL": "https://sjzcook.github.io/feather-source/icons/lara-f2.png",
       "tintColor": "8B2CF5",
       "category": "工具",
       "versions": [
@@ -202,7 +202,7 @@
       "developerName": "HGhubX",
       "subtitle": "纯壳多源视频客户端（需自行接入视频源）",
       "localizedDescription": "HGhubX 是一款跨平台视频客户端，iOS 版内置 LGPL MPVKit 与原生 AVPlayer，支持多种视频协议、画中画、倍速、多源聚合搜索、收藏与观看记录等。它是“纯壳”客户端，不内置任何视频源，内容来自使用者自行导入的第三方插件或站点订阅，与上游内容提供方无关。官方 iOS IPA 未签名，需自行签名安装，最低支持 iOS 15.0。\n\n重要限制：上游 README 明确声明，禁止在中国大陆地区下载、复制、分享、传播本软件及通过本软件获取的相关资源，亦不得提供相关下载链接或传播服务，同样适用于安装包、更新包、镜像与转发。项目采用 PolyForm Noncommercial 1.0.0 许可证，仅限非商业用途。使用前请阅读上游 README 的完整使用须知与免责声明，遵守所在地法律法规及版权要求；如不符合相关条件，请停止获取、传播或使用本应用。",
-      "iconURL": "https://sjzcook.github.io/huami1314-feather-source/icons/hghubx.png",
+      "iconURL": "https://sjzcook.github.io/feather-source/icons/hghubx.png",
       "tintColor": "06465B",
       "category": "影音",
       "versions": [

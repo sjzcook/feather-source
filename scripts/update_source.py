@@ -34,7 +34,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 API_ROOT = "https://api.github.com"
-USER_AGENT = "huami1314-feather-source-updater/1.0"
+USER_AGENT = "feather-source-updater/1.0"
 MAX_ATTEMPTS = 5
 MAX_RELEASE_NOTES = 6000
 SHANGHAI = timezone(timedelta(hours=8))

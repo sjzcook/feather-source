@@ -7,13 +7,13 @@
 复制下面的软件源地址，在 Feather 的「Sources / 软件源」中点击右上角 `+`，粘贴后保存：
 
 ```text
-https://sjzcook.github.io/huami1314-feather-source/repo.json
+https://sjzcook.github.io/feather-source/repo.json
 ```
 
 备用地址（GitHub Raw）：
 
 ```text
-https://raw.githubusercontent.com/sjzcook/huami1314-feather-source/main/repo.json
+https://raw.githubusercontent.com/sjzcook/feather-source/main/repo.json
 ```
 
 导入后应能看到 7 个应用。点击下载会从上游 GitHub Release 获取对应 IPA，随后仍按 Feather 的正常流程使用你自己的证书签名并安装。
