@@ -120,10 +120,10 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 │   ├── fluxdown.png
 │   └── wclab.png      # 各应用官方图标，来自对应仓库的正式版
 ├── scripts/
-│   └── update_source.py   # 每日检查并更新版本、元数据、校验清单与 README
+│   └── update_source.py   # 检查并更新版本、元数据、校验清单与 README
 ├── .github/
 │   └── workflows/
-│       └── update-source.yml   # 每天北京时间 01:00、12:00、20:00 自动运行
+│       └── update-source.yml   # 每小时自动运行一次
 ├── SHA256SUMS         # 八个官方 IPA 的 SHA-256
 └── README.md
 ```
@@ -132,7 +132,7 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 
 ## 自动更新
 
-[update-source workflow](.github/workflows/update-source.yml) 每天**北京时间 01:00、12:00、20:00（Asia/Shanghai，UTC+8）**自动运行，分别对应 UTC 前一日 `17:00`、当日 `04:00`、当日 `12:00`，即 UTC cron `0 17 * * *`、`0 4 * * *`、`0 12 * * *`。GitHub 的定时任务按 UTC 计算，实际触发可能因平台负载稍有延迟；这是每天三次的计划检查，不是实时监听。也可以在 Actions 页面手动运行 `workflow_dispatch`。
+[update-source workflow](.github/workflows/update-source.yml) **每小时**自动运行一次，在每个整点触发（北京时间与 UTC 均为整点），即 UTC cron `0 * * * *`。GitHub 的定时任务按 UTC 计算，实际触发可能因平台负载稍有延迟；这是每小时一次的计划检查，不是实时监听。也可以在 Actions 页面手动运行 `workflow_dispatch`。
 
 [update_source.py](scripts/update_source.py) 只使用 Python 标准库，执行流程如下：
 

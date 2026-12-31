@@ -3,12 +3,8 @@ name: Update Feather source
 on:
   schedule:
     # All cron expressions are evaluated in UTC; Asia/Shanghai is UTC+8.
-    # 01:00 Beijing = 17:00 UTC on the previous calendar day.
-    - cron: "0 17 * * *"
-    # 12:00 Beijing = 04:00 UTC.
-    - cron: "0 4 * * *"
-    # 20:00 Beijing = 12:00 UTC.
-    - cron: "0 12 * * *"
+    # Run once every hour, at the top of each hour (Beijing and UTC both on the hour).
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
