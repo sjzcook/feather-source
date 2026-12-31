@@ -1,6 +1,6 @@
 # Phantom 应用源（Feather / AltStore）
 
-这是一个**非官方**软件源，整理并校验 [Phantom](https://github.com/huami1314) 的五个仓库，以及 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2)、[zxsos/HGhubX](https://github.com/zxsos/HGhubX)、[zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) 当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
+这是一个**非官方**软件源，整理并校验 [huami1314](https://github.com/huami1314) 的五个仓库，以及 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2)、[zxsos/HGhubX](https://github.com/zxsos/HGhubX)、[zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) 当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
 
 ## 在 Feather 中导入
 
@@ -21,17 +21,17 @@ https://raw.githubusercontent.com/sjzcook/feather-source/main/repo.json
 ## 当前收录
 
 <!-- UPDATE_META:START -->
-核对日期：2026-12-30（Asia/Shanghai）。每个应用只列出最新正式版的 IPA；`.tipa` 为 TrollStore 伪签包，不适用于 Feather 重签，因此未收录。
+核对日期：2026-12-31（Asia/Shanghai）。每个应用只列出最新正式版的 IPA；`.tipa` 为 TrollStore 伪签包，不适用于 Feather 重签，因此未收录。
 <!-- UPDATE_META:END -->
 
 <!-- APPS_TABLE:START -->
 | 应用 | Bundle ID | 版本（Build） | IPA 大小 | Release 发布时间（UTC） | 上游说明的系统要求 |
 | --- | --- | --- | ---: | --- | --- |
 | [Awe](https://github.com/huami1314/Awe/releases/tag/v1.1.2) | `com.huami.awe` | 1.1.2（4） | 8,297,361 字节 | 2026-12-28 13:51:04 | iOS 26+ |
-| [Facet](https://github.com/huami1314/Facet/releases/tag/v0.4.5) | `com.huami.facet` | 0.4.5（7） | 4,176,267 字节 | 2026-12-29 18:09:42 | iOS/iPadOS 27.0–27.2.1 |
+| [Facet](https://github.com/huami1314/Facet/releases/tag/v0.4.12) | `com.huami.facet` | 0.4.12（13） | 4,251,661 字节 | 2026-12-31 08:22:32 | iOS/iPadOS 27.0–27.2.1 |
 | [Orca iOS](https://github.com/huami1314/orca-ios/releases/tag/v0.2.1) | `com.thm.orcaios` | 0.2.1（13） | 20,966,216 字节 | 2026-12-26 16:23:01 | iOS 26+ |
 | [GestaltX](https://github.com/huami1314/GestaltX/releases/tag/v1.2.4) | `com.huami.gestultx` | 1.2.4（12230121） | 7,142,403 字节 | 2026-12-22 17:32:00 | iOS/iPadOS 26.0+，上游声明适配至 27.4 beta |
-| [WCLab](https://github.com/huami1314/WCLab/releases/tag/v2.0.5) | `com.huami.wclab` | 2.0.5（12161641） | 1,152,643 字节 | 2026-12-16 08:43:18 | iOS 16.0+ |
+| [WCLab](https://github.com/huami1314/WCLab/releases/tag/v2.0.6) | `com.huami.wclab` | 2.0.6（12311621） | 1,164,982 字节 | 2026-12-31 08:22:18 | iOS 16.0+ |
 | [lara-f2](https://github.com/Ping-2o/lara-f2/releases/tag/v2.0.4-terminus) | `com.roooot.lara` | 2.0.4（52） | 15,668,370 字节 | 2026-12-28 20:35:38 | iOS 27.0–27.2.1（需匹配机型与构建） |
 | [HGhubX](https://github.com/zxsos/HGhubX/releases/tag/v3.10.4) | `com.hghubx.app` | 3.10.4（3.10.4） | 21,911,095 字节 | 2026-12-30 12:02:29 | iOS 15.0+ |
 | [FluxDown](https://github.com/zerx-lab/FluxDown/releases/tag/v0.6.14) | `com.fluxdown.app` | 0.6.14（20261211.014156） | 35,825,390 字节 | 2026-12-11 04:12:44 | iOS 26.1+ |
@@ -53,10 +53,10 @@ https://raw.githubusercontent.com/sjzcook/feather-source/main/repo.json
 <!-- SHA256SUMS:START -->
 ```text
 69ae864a6e9595e2747b6a77ae70911cb90bab0b0a5c64865dcb3d4f445394e8  Awe.ipa
-b52af33f8980b2138bc0c3aee902b8ee2f71934b77ed73f63bcc8fd2e861d2e0  Facet_0.4.5.ipa
+01daf3bec071e8684c18cc034660e96981f3e47d2a205b8522a9e3040d96c39a  Facet_0.4.12.ipa
 28d6c14b1b4ad4575e42bf7e7920d313561b08a51f7a16478dbf58d31486979d  Orca-iOS-v0.2.1-unsigned.ipa
 2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a  GestaltX_1.2.4.ipa
-ae1d382f9bdc17d9e963eceb92f25a81b8b1e06cac899828ff07e2ae27fe8c4d  WCLab_2.0.5.ipa
+3b75ba9a8648f979f6c32844c1c357cc1a65bd28c6f99c975c1eb6b6003932e7  WCLab_2.0.6.ipa
 944faf2427878e3bcefd4547c8ec4c5ccbfcf08ccfe42248ad0f21313cf10dc4  lara-f2.ipa
 8995739d26c456cc5271bc61083d810b9dd73970e2c07d964a8ec60789b3f2a3  HGhubX_3.10.4_ios.ipa
 f414223fc3bb08125c27bebdc8a709e7c96c61e5297b6d62b5392a3defcb3851  FluxDown-0.6.14-ios-sideload-unsigned.ipa
@@ -136,7 +136,7 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 
 [update_source.py](scripts/update_source.py) 只使用 Python 标准库，执行流程如下：
 
-1. 通过 GitHub API 查询八个仓库（分别属于 `Phantom`、`Ping-2o`、`zxsos` 与 `zerx-lab`）的 `releases/latest`，只接受非草稿、非预发布的正式版。
+1. 通过 GitHub API 查询八个仓库（分别属于 `huami1314`、`Ping-2o`、`zxsos` 与 `zerx-lab`）的 `releases/latest`，只接受非草稿、非预发布的正式版。
 2. 每个仓库选择一个已上传的 `.ipa`（明确排除 `.tipa`）；若同名候选不唯一或缺失则报错退出，不猜测版本。
 3. 将 IPA 下载到系统临时目录并校验文件大小、下载内容的 SHA-256 与 GitHub API 的 `digest`。
 4. 直接从 IPA 的 `Info.plist`、主二进制和扩展中读取真实 Bundle ID、版本、Build、发布时间、大小、隐私用途与 Entitlements，并更新 `repo.json`、`SHA256SUMS` 和 README 的自动生成区块。

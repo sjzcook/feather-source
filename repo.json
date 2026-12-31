@@ -58,18 +58,18 @@
       "category": "工具",
       "versions": [
         {
-          "version": "0.4.5",
-          "buildVersion": "7",
-          "date": "2026-12-29T18:09:42Z",
-          "localizedDescription": "Facet v0.4.5 更新（支持 iOS/iPadOS 27.0–27.2.1）：\n• 新增锁屏时钟字体：可导入任意字体自定义锁屏时钟数字，调整大小与间距并实时预览。\n• 新增状态栏时钟实时跳秒选项（默认关闭）。\n• 修复部分 App 图标替换不生效的问题。",
-          "size": 4176267,
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa"
+          "version": "0.4.12",
+          "buildVersion": "13",
+          "date": "2026-12-31T08:22:32Z",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\nFixed\n\n• Fixed the time colon overlapping the digits next to it with some fonts.\n• Fixed letters, digits, punctuation and Japanese kana sitting slightly off to one side after applying a font.\n• Fixed character size and line spacing adjustments having no effect on English, digits and Japanese.\n\nAdded\n\n• Added a Chinese punctuation spacing adjustment.\n\n支持 iOS/iPadOS 27.0–27.2.1。\n\n修复\n\n• 修复部分字体的时间冒号与旁边数字重叠的问题。\n• 修复应用字体后英文、数字、标点和日文假名左右位置略有偏移的问题。\n• 修复字面大小和行距调整对英文、数字和日文不生效的问题。\n\n新增\n\n• 新增中文标点间距调整。",
+          "size": 4251661,
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa"
         }
       ],
-      "version": "0.4.5",
-      "versionDate": "2026-12-29T18:09:42Z",
-      "size": 4176267,
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
+      "version": "0.4.12",
+      "versionDate": "2026-12-31T08:22:32Z",
+      "size": 4251661,
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
       "appPermissions": {
         "privacy": {
           "NSPhotoLibraryUsageDescription": "Choose an image to use as a custom icon or Wallet card artwork."
@@ -154,18 +154,18 @@
       "category": "工具",
       "versions": [
         {
-          "version": "2.0.5",
-          "buildVersion": "12161641",
-          "date": "2026-12-16T08:43:18Z",
-          "localizedDescription": "WCLab v2.0.5 更新：\n• 显式声明非空的 UILaunchScreen 与 UIApplicationSceneManifest，修复部分签名工具重签后偶发全面屏上下黑边的问题。\n\n使用提醒：写入实验配置前请先彻底退出微信，写入后再重新启动；请勿在未备份的情况下修改。",
-          "size": 1152643,
-          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa"
+          "version": "2.0.6",
+          "buildVersion": "12311621",
+          "date": "2026-12-31T08:22:18Z",
+          "localizedDescription": "• 新增：实验配置里的「恢复官方配置」——灰度改乱后，一键删除微信下发的实验缓存，让微信重新拉取；删除前自动备份，免打扰设置不受影响\n• 说明：操作前请先彻底退出微信；重新下发的时间由微信服务器决定，不一定立刻恢复",
+          "size": 1164982,
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.6/WCLab_2.0.6.ipa"
         }
       ],
-      "version": "2.0.5",
-      "versionDate": "2026-12-16T08:43:18Z",
-      "size": 1152643,
-      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+      "version": "2.0.6",
+      "versionDate": "2026-12-31T08:22:18Z",
+      "size": 1164982,
+      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.6/WCLab_2.0.6.ipa",
       "appPermissions": {
         "entitlements": [
           "com.apple.security.application-groups"
