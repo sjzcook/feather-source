@@ -1,6 +1,6 @@
 # Phantom 应用源（Feather / AltStore）
 
-这是一个**非官方**软件源，整理并校验 [huami1314](https://github.com/huami1314) 的五个仓库，以及 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2)、[zxsos/HGhubX](https://github.com/zxsos/HGhubX)、[zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) 当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
+这是一个**非官方**软件源，整理并校验 [huami1314](https://github.com/huami1314) 的五个仓库，以及 [Ping-2o/lara-f2](https://github.com/Ping-2o/lara-f2)、[zxsos/HGhubX](https://github.com/zxsos/HGhubX)、[zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown)、[34306/jinsb](https://github.com/34306/jinsb) 当前最新正式版 Release 中的 IPA。安装包直接指向对应 GitHub Release 的官方资产；本软件源不托管、不修改、也不代替你签名任何 IPA。
 
 ## 在 Feather 中导入
 
@@ -16,12 +16,12 @@ https://sjzcook.github.io/feather-source/repo.json
 https://raw.githubusercontent.com/sjzcook/feather-source/main/repo.json
 ```
 
-导入后应能看到 8 个应用。点击下载会从上游 GitHub Release 获取对应 IPA，随后仍按 Feather 的正常流程使用你自己的证书签名并安装。
+导入后应能看到 9 个应用。点击下载会从上游 GitHub Release 获取对应 IPA，随后仍按 Feather 的正常流程使用你自己的证书签名并安装。
 
 ## 当前收录
 
 <!-- UPDATE_META:START -->
-核对日期：2026-12-31（Asia/Shanghai）。每个应用只列出最新正式版的 IPA；`.tipa` 为 TrollStore 伪签包，不适用于 Feather 重签，因此未收录。
+核对日期：2027-01-01（Asia/Shanghai）。每个应用只列出最新正式版的 IPA；`.tipa` 为 TrollStore 伪签包，不适用于 Feather 重签，因此未收录。
 <!-- UPDATE_META:END -->
 
 <!-- APPS_TABLE:START -->
@@ -35,6 +35,7 @@ https://raw.githubusercontent.com/sjzcook/feather-source/main/repo.json
 | [lara-f2](https://github.com/Ping-2o/lara-f2/releases/tag/v2.0.4-terminus) | `com.roooot.lara` | 2.0.4（52） | 15,668,370 字节 | 2026-12-28 20:35:38 | iOS 27.0–27.2.1（需匹配机型与构建） |
 | [HGhubX](https://github.com/zxsos/HGhubX/releases/tag/v3.10.4) | `com.hghubx.app` | 3.10.4（3.10.4） | 21,911,095 字节 | 2026-12-30 12:02:29 | iOS 15.0+ |
 | [FluxDown](https://github.com/zerx-lab/FluxDown/releases/tag/v0.6.14) | `com.fluxdown.app` | 0.6.14（20261211.014156） | 35,825,390 字节 | 2026-12-11 04:12:44 | iOS 26.1+ |
+| [jinsb](https://github.com/34306/jinsb/releases/tag/2.6.0) | `com.34306.jinsb` | 2.6.0（1） | 4,102,203 字节 | 2027-01-01 09:00:08 | iOS 27.0–27.2.1（及 27.0 beta 3–27.2 beta） |
 <!-- APPS_TABLE:END -->
 
 说明：
@@ -46,7 +47,8 @@ https://raw.githubusercontent.com/sjzcook/feather-source/main/repo.json
 - `lara-f2` 的 `Info.plist` 部署目标为 iOS 16.0，但作者当前仅支持 **iOS 27.0–27.2.1** 及配置数据库覆盖的精确机型与构建，不能据此认为 iOS 16–26 可用。
 - `HGhubX` 在同一个 Release 中提供 Windows、macOS、Linux、Android、HarmonyOS、iOS 等多种资产，自动脚本只选择唯一的 `.ipa` 资产 `HGhubX_3.10.4_ios.ipa`，不会误取 APK、桌面安装包、TV 版或签名文件。其 IPA 内部版本与 `CFBundleVersion` 均为 `3.10.4`，Bundle ID 为 `com.hghubx.app`，最低系统为 iOS 15.0。
 - `FluxDown` 的 GitHub `releases/latest` 当前返回正式版 `v0.6.14`；更高的 `v0.6.15-rc.1` 被上游标记为 `prerelease: true`，脚本不会将其作为稳定版。该 Release 同时包含桌面端、Android、NAS、服务器和 CLI 等大量资产，脚本只选择唯一的 `.ipa` 资产 `FluxDown-0.6.14-ios-sideload-unsigned.ipa`，不会误取 APK 或其他平台安装包。其 IPA 内部版本为 `0.6.14`、Build 为 `20261211.014156`，Bundle ID 为 `com.fluxdown.app`，最低系统为 iOS 26.1。
-- 全部八个文件均已被脚本实际下载；SHA-256 与 GitHub Release API 返回的资产摘要逐字节核对一致，详见 [SHA256SUMS](SHA256SUMS)。
+- `jinsb` 的 GitHub `releases/latest` 当前返回正式版标签 `2.6.0`（无 `v` 前缀），该 Release 只提供唯一的 `.ipa` 资产 `jinsb.ipa`，GitHub 自动附带的源码 zip / tar.gz 不是安装包。其 IPA 内部版本为 `2.6.0`、Build 为 `1`、Bundle ID 为 `com.34306.jinsb`；`Info.plist` 的部署目标为 iOS 26.5 并声明需要 `arm64e`，但作者 README 只声明支持 **iOS 27.0–27.2.1** 以及 27.0 beta 3 至 27.2 的测试版，脚本和表格采用作者声明的范围，不能仅凭部署目标推断其他系统可用。
+- 全部九个文件均已被脚本实际下载；SHA-256 与 GitHub Release API 返回的资产摘要逐字节核对一致，详见 [SHA256SUMS](SHA256SUMS)。
 
 ### 校验值
 
@@ -60,6 +62,7 @@ https://raw.githubusercontent.com/sjzcook/feather-source/main/repo.json
 944faf2427878e3bcefd4547c8ec4c5ccbfcf08ccfe42248ad0f21313cf10dc4  lara-f2.ipa
 8995739d26c456cc5271bc61083d810b9dd73970e2c07d964a8ec60789b3f2a3  HGhubX_3.10.4_ios.ipa
 f414223fc3bb08125c27bebdc8a709e7c96c61e5297b6d62b5392a3defcb3851  FluxDown-0.6.14-ios-sideload-unsigned.ipa
+b9745340e27287ef60cd2ee33fe0049e6d7ce77d8aedac6798bd087a0dce7824  jinsb.ipa
 ```
 <!-- SHA256SUMS:END -->
 
@@ -84,6 +87,16 @@ FluxDown 是开源多协议下载管理器，iOS 完整版包含 BitTorrent、eD
 `lara-f2` 不是普通的系统美化应用，而是使用内核读写的 ANE F2 安全研究工具。它属于 arm64e 应用，官方 Release 的 `lara-f2.ipa` 是未签名包，主二进制没有代码签名 Entitlements，`appPermissions` 为空；Feather 需要使用你自己的证书和 Bundle ID 重签。作者声明仅支持 **iOS 27.0–27.2.1**，并且需要与精确的 `hw.machine` 和 `kern.osversion` 匹配的签名配置；首次启动通常需联网从官方服务获取配置，未知或不完整的构建会失败关闭。
 
 **严重风险：** 内核读写工具可能导致内核 panic、重启、数据损坏甚至设备无法恢复。当前版本针对 MTE 设备 `aned` panic 的修复只通过编译与静态验证，作者注明没有 MTE 硬件可供实测。仅限你本人拥有或已获明确授权的测试设备；使用前务必阅读上游 [README](https://github.com/Ping-2o/lara-f2/blob/v2.0.4-terminus/README.md) 的完整免责声明、[BUILD.md](https://github.com/Ping-2o/lara-f2/blob/v2.0.4-terminus/docs/BUILD.md) 的设备安全清单及 Release 原文。请先记录崩溃基线并备份数据；是否运行及后果由使用者自行承担。
+
+### jinsb：内核读写注入工具，风险极高
+
+`jinsb` 不是普通的系统美化应用，而是 34306 开发的 SpringBoard / 应用注入式插件工具箱。其源码显示它基于 terminus 的 ANE 内核读写原语打开内核会话并修改目标进程，可向 SpringBoard 或指定第三方应用注入内置插件和来自自定义源的脚本插件，也提供后台保持注入的开关（相关开关初始均为关闭）。官方 Release 只提供 `jinsb.ipa`。
+
+**兼容范围与签名要求：** 作者在 [README](https://github.com/34306/jinsb/blob/2.6.0/README.md) 声明仅支持 **iOS 27.0–27.2.1** 以及 27.0 beta 3 至 27.2 的测试版，并明确说明 **jinsb 无法在 LiveContainer 中工作**（LiveContainer 会把 App 转成 arm64），必须使用保留 arm64e 的签名工具直接安装 IPA。官方 IPA 的 `Info.plist` 虽写有 `MinimumOSVersion = 26.5`，但这不代表 iOS 26.5–26.x 可用。主二进制是同时包含 arm64e 与 arm64e.x1 两个切片的胖二进制，两个切片均没有 `LC_CODE_SIGNATURE`，因此没有代码签名 Entitlements；`appPermissions` 只列出 IPA 声明的本地网络隐私用途（从局域网中的电脑读取插件源）。Feather 需要使用你自己的证书和 Bundle ID 重签，并确保签名工具保留 arm64e。
+
+**严重风险：** 该工具依赖内核读写与会话式注入，上游界面也提示每次启动注入都可能失败或重启 iPhone，SpringBoard 崩溃会被记录并可能由插件引起。内核读写可能导致内核 panic、重启、数据损坏甚至设备无法恢复；若开启后台保持开关，自动重新注入可能在你未操作时再次执行同样的高风险流程。仅限你本人拥有或已获明确授权的测试设备；使用前请先备份数据并完整阅读上游 [README](https://github.com/34306/jinsb/blob/2.6.0/README.md) 的注入、保持运行（Keeping the tweaks running）与许可说明，是否使用及后果由使用者自行承担。
+
+**许可：** 上游 README 的 Licence 段说明 terminus 采用 GPL-3.0，第三方组件与插件源码保留各自许可证（例如 `jinsb/Cylinder` 来自 ios-cylinder，为 AGPL-3.0；Lua 与 Cylinder / Cylinder Reborn 的效果脚本为 MIT）；官方 IPA 内附有对应的许可证文本。本软件源只索引官方 Release 资产，不对 IPA 作任何修改。
 
 ### GestaltX：必须配置共享 App Group
 
@@ -118,17 +131,18 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 │   ├── lara-f2.png
 │   ├── hghubx.png
 │   ├── fluxdown.png
+│   ├── jinsb.png
 │   └── wclab.png      # 各应用官方图标，来自对应仓库的正式版
 ├── scripts/
 │   └── update_source.py   # 检查并更新版本、元数据、校验清单与 README
 ├── .github/
 │   └── workflows/
 │       └── update-source.yml   # 每小时自动运行一次
-├── SHA256SUMS         # 八个官方 IPA 的 SHA-256
+├── SHA256SUMS         # 九个官方 IPA 的 SHA-256
 └── README.md
 ```
 
-`repo.json` 同时提供 `versions` 数组与 Feather 兼容的顶层 `version` / `versionDate` / `size` / `downloadURL`，并填写了实际的版本号、Build 号、更新说明、隐私用途说明和已探测到的签名 Entitlements。应用图标来自对应仓库的正式版（lara-f2 使用仓库的 `lara.png`，仅做了无损压缩；HGhubX 使用官方 iOS `AppIcon-512@2x.png`；FluxDown 使用上游仓库的 `assets/logo/macos/app_icon_1024.png`）；除 Awe 使用 256×256 原图外均为 1024×1024，软件源图标为本项目自绘。
+`repo.json` 同时提供 `versions` 数组与 Feather 兼容的顶层 `version` / `versionDate` / `size` / `downloadURL`，并填写了实际的版本号、Build 号、更新说明、隐私用途说明和已探测到的签名 Entitlements。应用图标来自对应仓库的正式版（lara-f2 使用仓库的 `lara.png`，仅做了无损压缩；HGhubX 使用官方 iOS `AppIcon-512@2x.png`；FluxDown 使用上游仓库的 `assets/logo/macos/app_icon_1024.png`；jinsb 使用上游仓库的 `jinsb/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`）；除 Awe 使用 256×256 原图外均为 1024×1024，软件源图标为本项目自绘。
 
 ## 自动更新
 
@@ -136,14 +150,14 @@ WCLab 的 `.ipa` 是给侧载签名工具重签的版本，默认 `hotd0g` 通�
 
 [update_source.py](scripts/update_source.py) 只使用 Python 标准库，执行流程如下：
 
-1. 通过 GitHub API 查询八个仓库（分别属于 `huami1314`、`Ping-2o`、`zxsos` 与 `zerx-lab`）的 `releases/latest`，只接受非草稿、非预发布的正式版。
+1. 通过 GitHub API 查询九个仓库（分别属于 `huami1314`、`Ping-2o`、`zxsos`、`zerx-lab` 与 `34306`）的 `releases/latest`，只接受非草稿、非预发布的正式版。
 2. 每个仓库选择一个已上传的 `.ipa`（明确排除 `.tipa`）；若同名候选不唯一或缺失则报错退出，不猜测版本。
 3. 将 IPA 下载到系统临时目录并校验文件大小、下载内容的 SHA-256 与 GitHub API 的 `digest`。
-4. 直接从 IPA 的 `Info.plist`、主二进制和扩展中读取真实 Bundle ID、版本、Build、发布时间、大小、隐私用途与 Entitlements，并更新 `repo.json`、`SHA256SUMS` 和 README 的自动生成区块。
-5. 只有全部八个仓库都成功后才写文件；有变化时由 workflow 以 `github-actions[bot]` 身份提交并推送，GitHub Pages 随后自动发布。没有变化时不产生空提交，下载的 IPA 也不会进入仓库。
+4. 直接从 IPA 的 `Info.plist`、主二进制（包括胖二进制的各个架构切片）和扩展中读取真实 Bundle ID、版本、Build、发布时间、大小、隐私用途与 Entitlements，并更新 `repo.json`、`SHA256SUMS` 和 README 的自动生成区块。
+5. 只有全部九个仓库都成功后才写文件；有变化时由 workflow 以 `github-actions[bot]` 身份提交并推送，GitHub Pages 随后自动发布。没有变化时不产生空提交，下载的 IPA 也不会进入仓库。
 
 保留人工维护内容的边界：每次脚本保留已有应用名称、简介、颜色、图标和签名注意事项；仅当版本变化时，用上游 Release 正文生成新的更新说明。README 中的系统要求、App Group、地区限制与许可注意事项属于人工整理，**上游发布新版本后仍应检查这些要求是否变化**。本地可用 Python 3.10+ 运行 `python scripts/update_source.py`；设置 `GITHUB_TOKEN` 可避免共享 IP 的匿名 API 限流，仓库 Actions 会自动使用内置令牌。
 
 ## 声明
 
-本软件源与 Apple、Feather、抖音、微信、Orca、Ping-2o、zxsos、zerx-lab 及各上游作者均无隶属或背书关系。应用及其图标、商标和代码的权利归各自权利人所有，适用各仓库的许可证；请遵守所在地法律及相应服务条款。本软件源只提供索引和校验信息，不保证第三方应用或系统修改工具的可用性、安全性或账号安全，尤其不保证 lara-f2 内核研究工具不会导致设备崩溃或数据损坏。HGhubX 的使用还受上游 README 的地区下载/传播限制与非商业许可约束；FluxDown 的下载与分享行为须遵守版权及 P2P 相关法律，请在使用、分享或传播前自行阅读并遵守。
+本软件源与 Apple、Feather、抖音、微信、Orca、Ping-2o、zxsos、zerx-lab、34306 及各上游作者均无隶属或背书关系。应用及其图标、商标和代码的权利归各自权利人所有，适用各仓库的许可证；请遵守所在地法律及相应服务条款。本软件源只提供索引和校验信息，不保证第三方应用或系统修改工具的可用性、安全性或账号安全，尤其不保证 lara-f2、jinsb 等内核级工具不会导致设备崩溃、重启或数据损坏。HGhubX 的使用还受上游 README 的地区下载/传播限制与非商业许可约束；FluxDown 的下载与分享行为须遵守版权及 P2P 相关法律，请在使用、分享或传播前自行阅读并遵守。

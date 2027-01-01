@@ -50,6 +50,7 @@ REPO_OWNERS = {
     "lara-f2": "Ping-2o",
     "HGhubX": "zxsos",
     "FluxDown": "zerx-lab",
+    "jinsb": "34306",
 }
 REPOS = list(REPO_OWNERS)
 
@@ -64,6 +65,7 @@ PLATFORM_NOTES = {
     "lara-f2": "iOS 27.0–27.2.1（需匹配机型与构建）",
     "HGhubX": "iOS 15.0+",
     "FluxDown": "iOS 26.1+",
+    "jinsb": "iOS 27.0–27.2.1（及 27.0 beta 3–27.2 beta）",
 }
 
 RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}
@@ -203,7 +205,7 @@ def download_file(url: str, destination: Path) -> tuple[int, str]:
     raise UpdateError(f"Download failed for {url} after retries: {last_error}")
 
 
-def macho_entitlements(data: bytes) -> list[str]:
+def thin_macho_entitlements(data: bytes) -> list[str]:
     """Return entitlement keys from a thin little-endian 64-bit Mach-O."""
     if len(data) < 32 or struct.unpack_from("<I", data, 0)[0] != 0xFEEDFACF:
         return []
@@ -248,6 +250,33 @@ def macho_entitlements(data: bytes) -> list[str]:
             return []
         return sorted(str(key) for key in entitlements.keys())
     return []
+
+
+def macho_entitlements(data: bytes) -> list[str]:
+    """Return entitlement keys from a thin or fat Mach-O executable."""
+    if len(data) >= 8:
+        magic = struct.unpack_from(">I", data, 0)[0]
+        if magic in (0xCAFEBABE, 0xCAFEBABF):
+            # Universal ("fat") binaries use a big-endian header followed by
+            # one architecture record per slice. Inspect every slice so that
+            # arm64e / arm64e.x1 releases are not mistaken for unsigned ones.
+            entry_format = ">iiQQII" if magic == 0xCAFEBABF else ">iiIII"
+            entry_size = struct.calcsize(entry_format)
+            count = struct.unpack_from(">I", data, 4)[0]
+            if count == 0 or 8 + count * entry_size > len(data):
+                return []
+            keys: set[str] = set()
+            for index in range(count):
+                entry = struct.unpack_from(entry_format, data, 8 + index * entry_size)
+                if magic == 0xCAFEBABF:
+                    _, _, offset, size, _, _ = entry
+                else:
+                    _, _, offset, size, _ = entry
+                if size == 0 or offset + size > len(data):
+                    return []
+                keys.update(thin_macho_entitlements(data[offset : offset + size]))
+            return sorted(keys)
+    return thin_macho_entitlements(data)
 
 
 def inspect_ipa(path: Path) -> dict[str, Any]:

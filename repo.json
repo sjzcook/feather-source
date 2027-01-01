@@ -1,8 +1,8 @@
 {
   "name": "Phantom 应用源",
   "identifier": "io.github.sjzcook.phantom-feather-source",
-  "subtitle": "Awe · Facet · Orca iOS · GestaltX · WCLab · lara-f2 · HGhubX · FluxDown",
-  "description": "非官方 Feather / AltStore 软件源，收录 Phantom 的 Awe、Facet、Orca iOS、GestaltX、WCLab，以及 Ping-2o/lara-f2、zxsos/HGhubX、zerx-lab/FluxDown 的最新正式版 IPA。安装包直接指向对应 GitHub Release 的官方资产，本软件源不托管或修改 IPA。lara-f2 是仅限授权安全研究的内核级工具；HGhubX 的使用受上游地区与许可限制；FluxDown 的 iOS 包未签名且支持 P2P，使用前请阅读各应用的风险及合规说明。",
+  "subtitle": "Awe · Facet · Orca iOS · GestaltX · WCLab · lara-f2 · HGhubX · FluxDown · jinsb",
+  "description": "非官方 Feather / AltStore 软件源，收录 Phantom 的 Awe、Facet、Orca iOS、GestaltX、WCLab，以及 Ping-2o/lara-f2、zxsos/HGhubX、zerx-lab/FluxDown、34306/jinsb 的最新正式版 IPA。安装包直接指向对应 GitHub Release 的官方资产，本软件源不托管或修改 IPA。lara-f2 是仅限授权安全研究的内核级工具；jinsb 是使用内核读写的注入式插件工具箱，可能导致系统崩溃、重启或数据损坏；HGhubX 的使用受上游地区与许可限制；FluxDown 的 iOS 包未签名且支持 P2P，使用前请阅读各应用的风险及合规说明。",
   "iconURL": "https://sjzcook.github.io/feather-source/icons/source.png",
   "website": "https://github.com/sjzcook/feather-source",
   "tintColor": "4F6CF0",
@@ -14,7 +14,8 @@
     "com.huami.wclab",
     "com.roooot.lara",
     "com.hghubx.app",
-    "com.fluxdown.app"
+    "com.fluxdown.app",
+    "com.34306.jinsb"
   ],
   "apps": [
     {
@@ -254,6 +255,35 @@
         "privacy": {
           "NSFaceIDUsageDescription": "Verify your identity to reveal the API access token.",
           "NSLocalNetworkUsageDescription": "FluxDown connects to download hosts (NAS or servers) and paired devices on your local network."
+        }
+      }
+    },
+    {
+      "name": "jinsb",
+      "bundleIdentifier": "com.34306.jinsb",
+      "developerName": "34306",
+      "subtitle": "面向 SpringBoard 与应用的注入式插件工具箱",
+      "localizedDescription": "jinsb 是 34306 开发的注入式插件工具箱，通过 terminus 的 ANE 内核读写原语向 SpringBoard 及第三方应用注入插件。内置状态栏网速与日期、悬浮窗口、主屏幕布局与页面特效、图标主题、字体、键盘样式等调整，也可从自定义源安装脚本插件；在 Apps 页选择应用并点按 Inject 即可注入，效果持续到该应用关闭，另提供默认关闭的后台保持与自动重新注入开关。\n\n严重警告：本项目使用内核读写与会话式注入，作者声明仅支持 iOS 27.0–27.2.1，以及 27.0 beta 3 至 27.2 的测试版；主二进制包含 arm64e 与 arm64e.x1 切片，必须使用保留 arm64e 的签名工具直接签名安装，不能在 LiveContainer 中使用，Feather 需使用你自己的证书重签。注入或启用后台保持后的自动重新注入可能导致 SpringBoard 崩溃、内核 panic、重启、数据损坏甚至设备无法恢复；仅限你本人拥有或获明确授权的测试设备，使用前务必阅读上游 README 并自行承担全部风险。",
+      "iconURL": "https://sjzcook.github.io/feather-source/icons/jinsb.png",
+      "tintColor": "1B1650",
+      "category": "工具",
+      "versions": [
+        {
+          "version": "2.6.0",
+          "buildVersion": "1",
+          "date": "2027-01-01T09:00:08Z",
+          "localizedDescription": "jinsb v2.6.0 更新：\n• 支持大型源：单个源列表上限由 8 MB 提升至 64 MB，解决包含数百个插件的源出现“文件太大”的问题。\n• 新增搜索：可搜索全部源、单个源以及已安装的插件，匹配名称、作者、分类与描述。\n• 长列表改为在后台加载图标，并减少读取已安装插件的次数。\n• 当源的 repo.json 有误时，会指出错误内容及位置。\n• 作者在 iPhone Duo、iOS 27.1 上以含 450 个插件的源（160 KB 与 23 MB 列表）测试了安装、上述搜索与注入；未在其他设备上测试。",
+          "size": 4102203,
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.6.0/jinsb.ipa"
+        }
+      ],
+      "version": "2.6.0",
+      "versionDate": "2027-01-01T09:00:08Z",
+      "size": 4102203,
+      "downloadURL": "https://github.com/34306/jinsb/releases/download/2.6.0/jinsb.ipa",
+      "appPermissions": {
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Reads a source of tweaks from a computer on your network."
         }
       }
     }
