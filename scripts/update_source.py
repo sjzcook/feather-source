@@ -6,8 +6,11 @@ IPA to a temporary directory, verifies its size and SHA-256 digest, reads the
 real bundle metadata (Info.plist and Mach-O entitlements), and only then writes
 repo.json, SHA256SUMS and the generated sections of README.md.
 
-Exit status is non-zero on any fetch or validation failure. Files are written
-only after all configured repositories have been processed successfully.
+Repositories that no longer exist on GitHub (HTTP 404) are skipped: their
+existing entries are kept as-is while the remaining repositories are still
+updated. Exit status is non-zero on any other fetch or validation failure.
+Files are written only after every available repository has been processed
+successfully.
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ import sys
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -73,6 +77,10 @@ RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}
 
 class UpdateError(RuntimeError):
     """A release could not be fetched or failed validation."""
+
+
+class NotFoundError(UpdateError):
+    """A GitHub API resource (repository or release) does not exist."""
 
 
 def log(message: str) -> None:
@@ -137,6 +145,8 @@ def api_get_json(url: str) -> dict[str, Any]:
             last_error = _http_error_message(error)
             delay = _retry_delay(error, attempt)
             if delay is None or attempt == MAX_ATTEMPTS - 1:
+                if error.code == 404:
+                    raise NotFoundError(f"GET {url} failed: {last_error}") from error
                 raise UpdateError(f"GET {url} failed: {last_error}") from error
             log(f"  ! {last_error}; retrying in {delay:.1f}s ({attempt + 1}/{MAX_ATTEMPTS})")
             time.sleep(delay)
@@ -425,10 +435,30 @@ def select_ipa_asset(release: dict[str, Any], repo: str, owner: str) -> dict[str
     return asset
 
 
-def fetch_release(repo: str, work_dir: Path) -> dict[str, Any]:
+def repository_exists(owner: str, repo: str) -> bool:
+    """Return False only when GitHub confirms that the repository is absent."""
+    try:
+        api_get_json(f"{API_ROOT}/repos/{owner}/{repo}")
+    except NotFoundError:
+        return False
+    return True
+
+
+def fetch_release(repo: str, work_dir: Path) -> dict[str, Any] | None:
+    """Fetch one repository's release, or return None when the repository is gone."""
     owner = REPO_OWNERS[repo]
     log(f"[{repo}] checking {owner}/{repo}/releases/latest")
-    release = api_get_json(f"{API_ROOT}/repos/{owner}/{repo}/releases/latest")
+    try:
+        release = api_get_json(f"{API_ROOT}/repos/{owner}/{repo}/releases/latest")
+    except NotFoundError as error:
+        # A 404 from releases/latest can also mean the repository exists but has
+        # no published release. Only skip repositories that are really missing.
+        if repository_exists(owner, repo):
+            raise UpdateError(
+                f"{repo}: {owner}/{repo} exists but has no published stable release"
+            ) from error
+        log(f"[{repo}] SKIP: repository {owner}/{repo} does not exist")
+        return None
     if release.get("draft") or release.get("prerelease"):
         raise UpdateError(f"{repo}: latest endpoint returned a draft or prerelease")
     if not release.get("tag_name") or not release.get("published_at"):
@@ -465,16 +495,40 @@ def fetch_release(repo: str, work_dir: Path) -> dict[str, Any]:
     }
 
 
-def find_existing_app(
-    doc: dict[str, Any], repo: str, fallback_index: int
-) -> dict[str, Any]:
+def existing_app(doc: dict[str, Any], repo: str) -> dict[str, Any] | None:
+    """Return the app entry whose download URL belongs to this repository."""
     owner = REPO_OWNERS[repo]
     for app in doc["apps"]:
         if f"/{owner}/{repo}/releases/" in str(app.get("downloadURL", "")):
             return app
+    return None
+
+
+def find_existing_app(
+    doc: dict[str, Any], repo: str, fallback_index: int
+) -> dict[str, Any]:
+    app = existing_app(doc, repo)
+    if app is not None:
+        return app
     if fallback_index < len(doc["apps"]):
         return doc["apps"][fallback_index]
     raise UpdateError(f"Cannot map {repo} to an existing app entry in repo.json")
+
+
+def previous_checksum_line(old_sums_text: str, app: dict[str, Any] | None) -> str | None:
+    """Return the existing SHA256SUMS line for an app, matched by asset filename."""
+    if app is None:
+        return None
+    versions = app.get("versions") or [{}]
+    url = str(app.get("downloadURL") or versions[0].get("downloadURL") or "")
+    asset_name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
+    if not asset_name:
+        return None
+    for line in old_sums_text.splitlines():
+        parts = line.split("  ", 1)
+        if len(parts) == 2 and parts[1].strip() == asset_name:
+            return line
+    return None
 
 
 def apply_result(app: dict[str, Any], result: dict[str, Any]) -> None:
@@ -535,8 +589,21 @@ def replace_readme_region(text: str, name: str, content: str) -> str:
     return pattern.sub(lambda match: match.group(1) + content.strip("\n") + match.group(2), text, count=1)
 
 
+def readme_region_text(text: str, name: str) -> str:
+    pattern = re.compile(
+        rf"<!-- {re.escape(name)}:START -->\n(.*?)\n<!-- {re.escape(name)}:END -->",
+        re.DOTALL,
+    )
+    match = pattern.search(text)
+    return match.group(1) if match else ""
+
+
 def render_readme(
-    current: str, doc: dict[str, Any], results: list[dict[str, Any]], sync_date: str
+    current: str,
+    doc: dict[str, Any],
+    results: list[dict[str, Any]],
+    sum_lines: list[str],
+    sync_date: str,
 ) -> str:
     meta = (
         f"核对日期：{sync_date}（Asia/Shanghai）。每个应用只列出最新正式版的 IPA；"
@@ -546,10 +613,18 @@ def render_readme(
         "| 应用 | Bundle ID | 版本（Build） | IPA 大小 | Release 发布时间（UTC） | 上游说明的系统要求 |",
         "| --- | --- | --- | ---: | --- | --- |",
     ]
-    sums = []
     by_id = {app["bundleIdentifier"]: app for app in doc["apps"]}
-    for result in results:
-        repo = result["repo"]
+    by_repo = {result["repo"]: result for result in results}
+    old_rows = readme_region_text(current, "APPS_TABLE").splitlines()
+    for repo in REPOS:
+        result = by_repo.get(repo)
+        if result is None:
+            # Skipped repository: keep the previously generated row untouched.
+            marker = f"github.com/{REPO_OWNERS[repo]}/{repo}/releases/"
+            old_row = next((row for row in old_rows if marker in row), None)
+            if old_row is not None:
+                rows.append(old_row)
+            continue
         info = result["info"]
         release = result["release"]
         app = by_id[info["bundleIdentifier"]]
@@ -565,10 +640,11 @@ def render_readme(
                 platform=PLATFORM_NOTES[repo],
             )
         )
-        sums.append(f"{result['sha256']}  {result['asset']['name']}")
     rendered = replace_readme_region(current, "UPDATE_META", meta)
     rendered = replace_readme_region(rendered, "APPS_TABLE", "\n".join(rows))
-    rendered = replace_readme_region(rendered, "SHA256SUMS", "```text\n" + "\n".join(sums) + "\n```")
+    rendered = replace_readme_region(
+        rendered, "SHA256SUMS", "```text\n" + "\n".join(sum_lines) + "\n```"
+    )
     return rendered
 
 
@@ -583,7 +659,7 @@ def write_text_if_changed(path: Path, text: str) -> bool:
     return True
 
 
-def emit_github_output(changed: bool) -> None:
+def emit_github_output(changed: bool, skipped: list[str] | None = None) -> None:
     output_path = os.environ.get("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8", newline="\n") as output:
@@ -592,18 +668,23 @@ def emit_github_output(changed: bool) -> None:
     if summary_path:
         with open(summary_path, "a", encoding="utf-8", newline="\n") as summary:
             summary.write("### Feather source update\n\n")
-            summary.write(
-                "Changes detected and committed by the workflow."
-                if changed
-                else f"All {len(REPOS)} apps were already current; no files changed."
-            )
-            summary.write("\n")
+            if changed:
+                summary.write("Changes detected and committed by the workflow.\n")
+            else:
+                processed = len(REPOS) - len(skipped or [])
+                summary.write(
+                    f"All {processed} available apps were already current; no files changed.\n"
+                )
+            if skipped:
+                missing = ", ".join(f"{REPO_OWNERS[repo]}/{repo}" for repo in skipped)
+                summary.write(f"\nSkipped missing repositories: {missing}.\n")
 
 
 def main() -> int:
     repo_path = ROOT / "repo.json"
     sums_path = ROOT / "SHA256SUMS"
     readme_path = ROOT / "README.md"
+    skipped: list[str] = []
     try:
         old_repo_text = repo_path.read_text(encoding="utf-8").replace("\r\n", "\n")
         old_sums_text = sums_path.read_text(encoding="utf-8").replace("\r\n", "\n")
@@ -617,21 +698,41 @@ def main() -> int:
         with tempfile.TemporaryDirectory(prefix="feather-source-") as temp:
             work_dir = Path(temp)
             for repo in REPOS:
-                results.append(fetch_release(repo, work_dir))
+                result = fetch_release(repo, work_dir)
+                if result is None:
+                    skipped.append(repo)
+                else:
+                    results.append(result)
+
+        if not results:
+            log("No repositories are available; leaving the source unchanged.")
+            emit_github_output(False, skipped)
+            return 0
 
         new_doc = copy.deepcopy(doc)
         changed_apps = []
-        for index, result in enumerate(results):
-            app = find_existing_app(new_doc, result["repo"], index)
+        for result in results:
+            app = find_existing_app(
+                new_doc, result["repo"], REPOS.index(result["repo"])
+            )
             old_snapshot = copy.deepcopy(app)
             apply_result(app, result)
             if app != old_snapshot:
                 changed_apps.append(f"{app['name']} {app['version']}")
         new_doc["featuredApps"] = [app["bundleIdentifier"] for app in new_doc["apps"]]
         new_repo_text = json.dumps(new_doc, ensure_ascii=False, indent=2) + "\n"
-        new_sums_text = "\n".join(
-            f"{result['sha256']}  {result['asset']['name']}" for result in results
-        ) + "\n"
+        # Skipped repositories keep their previous checksum lines in place.
+        by_repo = {result["repo"]: result for result in results}
+        sum_lines: list[str] = []
+        for repo in REPOS:
+            result = by_repo.get(repo)
+            if result is not None:
+                sum_lines.append(f"{result['sha256']}  {result['asset']['name']}")
+                continue
+            preserved = previous_checksum_line(old_sums_text, existing_app(new_doc, repo))
+            if preserved is not None:
+                sum_lines.append(preserved)
+        new_sums_text = "\n".join(sum_lines) + "\n"
 
         data_changed = new_repo_text != old_repo_text or new_sums_text != old_sums_text
         existing_date = re.search(r"核对日期：(\d{4}-\d{2}-\d{2})（Asia/Shanghai）", old_readme_text)
@@ -640,7 +741,9 @@ def main() -> int:
             if data_changed or not existing_date
             else existing_date.group(1)
         )
-        new_readme_text = render_readme(old_readme_text, new_doc, results, sync_date)
+        new_readme_text = render_readme(
+            old_readme_text, new_doc, results, sum_lines, sync_date
+        )
 
         changed_files = []
         if write_text_if_changed(repo_path, new_repo_text):
@@ -656,12 +759,12 @@ def main() -> int:
             log("Changed files: " + ", ".join(changed_files))
         else:
             log("No upstream changes. Software source is already up to date.")
-        emit_github_output(bool(changed_files))
+        emit_github_output(bool(changed_files), skipped)
         return 0
     except UpdateError as error:
         log(f"ERROR: {error}")
         # Never leave a previous run's success output in a reusable shell/GITHUB_OUTPUT.
-        emit_github_output(False)
+        emit_github_output(False, skipped)
         return 1
 
 
